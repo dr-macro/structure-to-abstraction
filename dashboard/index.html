@@ -10,7 +10,7 @@ if(location.protocol==='file:'&&!/graph_linkage_explorer/.test(location.pathname
   --hair:#d8d5cd; --axis:#cfcbc2; --accent:#1b1b19; --accent-ink:#ffffff; --focus:#0b6e99;
   --t0:#00a087; --t1:#bc3027; --t2:#d69c4e; --t3:#0b6e99; --t4:#5e5c57;   /* themes, as in the paper's graph figures */
   --n1:#0b6e99; --n2:#00a087; --n3:#d69c4e; --n4:#bc3027;                 /* number of themes, as in Figure 1b */
-  --covered:#1b1b19; --missed:#bc3027; --absorbed:#d69c4e; --unreached:#cfcbc2;
+  --covered:#1b1b19; --missed:#bc3027; --absorbed:#d69c4e; --unreached:#cfcbc2; --hull:#12b5cb; --hull-ink:#0a6c7b;
   --r:4px; --sans:"Segoe UI",system-ui,-apple-system,sans-serif;
 }
 :root[data-theme="dark"]{
@@ -18,7 +18,7 @@ if(location.protocol==='file:'&&!/graph_linkage_explorer/.test(location.pathname
   --hair:#3a3936; --axis:#4d4b47; --accent:#f3f3f3; --accent-ink:#1b1b19; --focus:#3f9fca;
   --t0:#16b89d; --t1:#d9534a; --t2:#d69c4e; --t3:#3f9fca; --t4:#cfcbc2;
   --n1:#3f9fca; --n2:#16b89d; --n3:#d69c4e; --n4:#d9534a;
-  --covered:#f3f3f3; --missed:#d9534a; --absorbed:#d69c4e; --unreached:#5e5c57;
+  --covered:#f3f3f3; --missed:#d9534a; --absorbed:#d69c4e; --unreached:#5e5c57; --hull:#3fd0e0; --hull-ink:#7fe0eb;
   color-scheme:dark }
 body{background:var(--plane);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.4;
   padding-block:14px 28px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
@@ -69,8 +69,12 @@ input[type=checkbox]{accent-color:var(--accent);margin:0}
 .sw{width:9px;height:9px;border-radius:1px;display:inline-block;flex:none}
 .sw.line{height:3px;width:16px;border-radius:0}
 .themes{margin:0;padding:0 2px}
-.panel .sub{padding:4px 8px;min-height:34px;border-bottom:1px solid var(--hair)}
+.panel .sub{padding:4px 8px;min-height:60px;box-sizing:border-box;border-bottom:1px solid var(--hair)}
 .cy{position:relative;height:min(66vh,860px);min-height:340px;background:var(--plot)}
+canvas.hull{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
+.corelab{position:absolute;left:0;top:0;pointer-events:none;z-index:4;font-size:13px;font-weight:700;line-height:1.3;color:var(--hull-ink);background:var(--surface);border:1.5px solid var(--hull);border-radius:3px;padding:1px 7px}
+.corelab[hidden]{display:none}
+.hyp{margin:0;font-size:15px;font-weight:600;line-height:1.4;color:var(--hull-ink);border-left:4px solid var(--hull);padding:1px 0 1px 10px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);padding:4px 7px;border-radius:3px;font-size:12px;max-width:280px;z-index:5}
 .detail p{margin:0 0 6px;color:var(--ink2);max-width:90ch}
 .detail h2+p{margin-top:7px}.detail p,.detail .chips{margin-left:8px;margin-right:8px}
@@ -123,6 +127,8 @@ input[type=checkbox]{accent-color:var(--accent);margin:0}
       <label class="check"><input type="checkbox" data-f="absorbed"><i class="sw line" style="background:var(--absorbed)"></i>Same node</label>
       <label class="check"><input type="checkbox" data-f="unreached"><i class="sw line" style="background:var(--unreached)"></i>An end unmatched</label>
       <label class="check" title="Edges whose box is unticked stay on screen as thin gray lines instead of disappearing."><input type="checkbox" id="bg" checked>Unticked edges as faint background</label></div></div>
+      <div class="ctl"><span>Core</span><label class="check"><input type="checkbox" id="core" checked><i class="sw" style="border:1.5px solid var(--hull);background:color-mix(in srgb,var(--hull) 15%,transparent);width:12px"></i>Outline the core</label>
+        <p class="sub">In G0: the part covered by the G1 with 16 nodes per theme (the same at every G1 size). In G2: its own most connected nodes, 16 per theme.</p></div>
       <label class="ctl"><span>Nodes shown</span><select id="selNodes">
       <option value="ends">Ends of the edges shown</option>
       <option value="matched">Matched in the other graph</option>
@@ -130,6 +136,7 @@ input[type=checkbox]{accent-color:var(--accent);margin:0}
     </section>
   </div>
   <div class="main">
+    <p class="hyp">Hypothesis: how much of the core is covered is linked to how stable the extracted graph is.</p>
     <div class="pair">
       <section class="box panel"><h2 id="tRef">Reference</h2><div class="sub" id="sRef"></div><div class="cy" id="cyRef"></div></section>
       <section class="box panel"><h2 id="tCand">Candidate</h2><div class="sub" id="sCand"></div><div class="cy" id="cyCand"></div></section>
@@ -155,13 +162,13 @@ const base=id=>id==='g2uc'?'g2u':id;
 const REF_FATE={covered:'Recovered',missed:'Both ends matched, candidate does not link them',absorbed:'Both ends matched to the same candidate node',unreached:'An end has no match'};
 const CAND_FATE={covered:'Lands on a reference edge',missed:'Both ends matched, no reference edge between them',absorbed:'Both ends matched to the same reference node',unreached:'An end has no match'};
 const FATES=['covered','missed','absorbed','unreached'];
-const st={s:4,g:16,rep:0,len:1000,ref:'g0',cand:'g2u',dir:'r2c',tau:45,nodes:'all',sel:null,bg:true,show:{covered:true,missed:false,absorbed:false,unreached:false}};
+const st={s:4,g:16,rep:0,len:1000,ref:'g0',cand:'g2u',dir:'r2c',tau:45,nodes:'all',sel:null,core:true,bg:true,show:{covered:true,missed:false,absorbed:false,unreached:false}};
 let G0=null,INDEX=[],CELL=null,cache={},cy={ref:null,cand:null},shown={ref:null,cand:null},K=null,COL={};
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function readColors(){const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
-  COL={ink:v('--ink'),ink2:v('--ink2'),surface:v('--plot'),theme:[0,1,2,3,4].map(i=>v('--t'+i)),
+  COL={ink:v('--ink'),ink2:v('--ink2'),hull:v('--hull'),surface:v('--plot'),theme:[0,1,2,3,4].map(i=>v('--t'+i)),
        muted:v('--muted'),covered:v('--covered'),missed:v('--missed'),absorbed:v('--absorbed'),unreached:v('--unreached')};}
 
 let REPSRC=null;   // set while the coverage curve is computed: the briefs of the cell being scored
@@ -176,6 +183,60 @@ function mapsFor(refId,candId){
   const key='m_'+lo+'_'+hi,m=(key==='m_g0_g1')?CELL[key]:rep()[key];
   return ia<ib?{r2c:m.ab,c2r:m.ba}:{r2c:m.ba,c2r:m.ab};}
 const ek=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+
+function core16(){return cache['s'+st.s+'g16']||null;}
+function coreNodes(id){
+  const c16=core16();if(!c16||!CELL)return null;const b=base(id);
+  const L16=new Set(c16.g1.labels.map(l=>l.toLowerCase())),g1c=CELL.g1.labels.map(l=>L16.has(l.toLowerCase()));
+  if(b==='g1')return g1c;
+  if(b==='g0')return c16.m_g0_g1.ab.map(([j,v])=>j>=0&&v>=st.tau);
+  return rep()['m_g1_'+b].ba.map(([j,v])=>j>=0&&v>=st.tau&&g1c[j]);}
+function coreEdges(id,cn){
+  const G=getGraph(id);if(!cn)return null;
+  if(base(id)!=='g0')return G.edges.map(e=>cn[e[0]]&&cn[e[1]]);
+  const c16=core16(),m=c16.m_g0_g1.ab,P=new Set(c16.g1.edges.map(e=>ek(e[0],e[1])));
+  return G.edges.map(e=>{const a=m[e[0]],b=m[e[1]];return a[0]>=0&&b[0]>=0&&a[1]>=st.tau&&b[1]>=st.tau&&a[0]!==b[0]&&P.has(ek(a[0],b[0]));});}
+let CORE={ref:null,cand:null};
+const isG2=id=>base(id)==='g2s'||base(id)==='g2u';
+function g2Core(id){   // G2's own core: its 16-per-theme most connected nodes, and the relations among them
+  const G=getGraph(id),r=rep(),key='_core_'+id;if(r[key])return r[key];
+  const d=G.labels.map(()=>0),w=G.labels.map(()=>0);
+  G.edges.forEach(e=>{d[e[0]]++;d[e[1]]++;const x=typeof e[3]==='number'?e[3]:1;w[e[0]]+=x;w[e[1]]+=x;});
+  const ord=d.map((_,i)=>i).filter(i=>d[i]>0).sort((a,b)=>d[b]-d[a]||w[b]-w[a]||a-b).slice(0,16*st.s);
+  const n=G.labels.map(()=>false);ord.forEach(i=>n[i]=true);
+  return r[key]={n,e:G.edges.map(e=>n[e[0]]&&n[e[1]]),m:coreNodes(id)};}
+// "Core" tag: sits on top of the outline's largest connected piece, kept inside the panel; hidden when that piece is off screen
+function coreLabel(lab,segs,r,w,h){
+  const up=new Map(),find=p=>{while(up.get(p)!==p)p=up.get(p);return p;};
+  segs.forEach(([a,b])=>{for(const p of[a,b])if(!up.has(p))up.set(p,p);up.set(find(a),find(b));});
+  const groups=new Map();for(const p of up.keys()){const g=find(p);groups.has(g)?groups.get(g).push(p):groups.set(g,[p]);}
+  const big=[...groups.values()].sort((a,b)=>b.length-a.length)[0]||[],seen=big.filter(p=>p[0]>-r&&p[0]<w+r&&p[1]>-r&&p[1]<h+r);
+  if(!seen.length){lab.hidden=true;return;}
+  const top=seen.reduce((a,b)=>b[1]<a[1]?b:a),lw=lab.offsetWidth,lh=lab.offsetHeight;
+  const x=Math.min(Math.max(top[0]-lw/2,6),w-lw-6),y=Math.min(Math.max(top[1]-r-lh-3,6),h-lh-6);
+  lab.style.transform='translate('+x+'px,'+y+'px)';}
+function hull(side){
+  const c=cy[side];if(!c)return;const box=c.container();let cv=box.querySelector('canvas.hull');
+  if(!cv){cv=document.createElement('canvas');cv.className='hull';box.prepend(cv);}
+  const w=box.clientWidth,h=box.clientHeight,dpr=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+  cv.style.width=w+'px';cv.style.height=h+'px';   // fixed size: never stretched ahead of the graph's own redraw
+  let lab=box.querySelector('.corelab');if(!lab){lab=document.createElement('div');lab.className='corelab';lab.textContent='Core';box.append(lab);}lab.hidden=true;
+  const ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+  const k=CORE[side],g2=isG2(st[side]);if(!st.core||!k||!(base(st[side])==='g0'||g2)||!cv.width||!cv.height)return;
+  lab.hidden=false;const G=getGraph(st[side]),z=c.zoom(),pan=c.pan(),r=Math.max(6,46*z),pts=new Map(),segs=[];
+  const rp=i=>{if(!pts.has(i)){const q=c.$id('n'+i).position();pts.set(i,[q.x*z+pan.x,q.y*z+pan.y]);}return pts.get(i);};
+  if(g2)k.n.forEach((x,i)=>{if(x&&!c.$id('n'+i).hasClass('gone'))rp(i);});
+  k.e.forEach((x,i)=>{if(!x)return;const a=rp(G.edges[i][0]),b=rp(G.edges[i][1]);if(Math.hypot(a[0]-b[0],a[1]-b[1])<8*r)segs.push([a,b]);});
+  coreLabel(lab,segs,r,w,h);
+  const off=hull.off||(hull.off=document.createElement('canvas'));off.width=cv.width;off.height=cv.height;const o=off.getContext('2d');
+  const shape=rad=>{o.setTransform(dpr,0,0,dpr,0,0);o.lineCap='round';o.lineJoin='round';o.lineWidth=2*rad;o.strokeStyle=o.fillStyle=COL.hull;
+    o.beginPath();segs.forEach(([a,b])=>{o.moveTo(a[0],a[1]);o.lineTo(b[0],b[1]);});o.stroke();
+    o.beginPath();pts.forEach(q=>{o.moveTo(q[0]+rad,q[1]);o.arc(q[0],q[1],rad,0,6.2832);});o.fill();};
+  o.globalCompositeOperation='source-over';shape(r);ctx.globalAlpha=0.13;ctx.drawImage(off,0,0);           // soft fill
+  o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,off.width,off.height);
+  shape(r+1.6);o.globalCompositeOperation='destination-out';shape(r);                                        // rim only
+  ctx.globalAlpha=0.95;ctx.drawImage(off,0,0);ctx.globalAlpha=1;}
 
 function renderBrief(){
   const txt=rep().brief||'';
@@ -223,7 +284,7 @@ function build(side,id,G){
   if(cy[side])cy[side].destroy();
   const c=cytoscape({container:$(side==='ref'?'cyRef':'cyCand'),elements:els,layout:{name:'preset'},style:cyStyle(),
     wheelSensitivity:0.25,minZoom:0.03,maxZoom:6,boxSelectionEnabled:false,autoungrabify:true});
-  cy[side]=c;shown[side]=id+'|'+st.s+'|'+st.g+'|'+st.rep+'|'+st.len;
+  cy[side]=c;c.on('render viewport',()=>{try{hull(side);}catch(e){}});shown[side]=id+'|'+st.s+'|'+st.g+'|'+st.rep+'|'+st.len;
   c.on('tap','node',ev=>select(side,'node',ev.target.data('i')));
   c.on('tap','edge',ev=>select(side,'edge',ev.target.data('k')));
   c.on('tap',ev=>{if(ev.target===c)select(null);});
@@ -251,9 +312,10 @@ function paint(){
       const onEdge=new Set();G.edges.forEach((e,k)=>{if(st.show[F[k]]){onEdge.add(e[0]);onEdge.add(e[1]);}});
       c.nodes('.n').forEach(n=>{const i=n.data('i');n.toggleClass('gone',st.nodes==='ends'?!onEdge.has(i):st.nodes==='matched'?!L[i].length:false);});
       c.edges().forEach(e=>{e.data('fate',F[e.data('k')]);const off=!st.show[F[e.data('k')]];e.toggleClass('gone',off&&!st.bg);e.toggleClass('bg',off&&st.bg);});
+      if(isG2(id))CORE[side]=g2Core(id);else{const cn=coreNodes(id),ce=coreEdges(id,cn);CORE[side]=cn?{n:cn,e:ce}:null;}
 });
     c.fit(c.elements(':visible'),24);}
-  summary();highlight();drawCurve();}
+  summary();highlight();drawCurve();try{hull('ref');hull('cand');}catch(e){}}
 
 const GR=[4,8,16,32,64],SCOL=['--n1','--n2','--n3','--n4'];
 let curveLoaded=0;
@@ -317,6 +379,10 @@ function summary(){
   const shown_=(side,G)=>'Showing '+cy[side].nodes('.n').filter(n=>!n.hasClass('gone')).length+' of '+G.labels.length+' nodes and '+cy[side].edges().filter(e=>!e.hasClass('gone')&&!e.hasClass('bg')).length+' of '+G.edges.length+' edges.';
   $('sRef').textContent=shown_('ref',R)+' Large coloured nodes are on a recovered edge.';
   $('sCand').textContent=shown_('cand',C)+' Large coloured nodes are on an edge that lands on a reference edge.';
+  const ct=(side,G,F)=>{const k=CORE[side];if(!k||!st.core)return '';if(isG2(st[side])){const nn=k.n.filter(Boolean).length,ne=k.e.filter(Boolean).length,mm=k.m?k.n.filter((x,i)=>x&&k.m[i]).length:0;return ' Inside the outline: the '+nn+' most connected nodes of this G2 and the '+ne+' relations among them; '+mm+' of these nodes match a node of the 16-per-theme G1.';}if(base(st[side])!=='g0')return '';const nn=k.n.filter(Boolean).length,ne=k.e.filter(Boolean).length,
+      rc=k.e.filter((x,i)=>x&&F[i]==='covered').length;
+    return ' Inside the outline: '+ne+' core edges, '+rc+' of them '+(side==='ref'?'recovered by the candidate':'landing on a reference edge')+'.';};
+  $('sRef').textContent+=ct('ref',R,rf);$('sCand').textContent+=ct('cand',C,cf);
   renderBrief();}
 
 function select(side,type,i){st.sel=side?{side,type,i}:null;highlight(true);}
@@ -367,6 +433,7 @@ function syncLen(){const ok=st.s===1||st.s===4;[...$('segL').children].forEach((
 async function loadCell(){
   const key='s'+st.s+'g'+st.g;$('msg').textContent='Loading '+key+'…';
   try{if(!cache[key])cache[key]=await(await fetch('data/'+key+'.json')).json();CELL=cache[key];
+    const k16='s'+st.s+'g16';if(!cache[k16])cache[k16]=await(await fetch('data/'+k16+'.json')).json();
     if(st.len!==1000){const lk='L'+st.len+'_s'+st.s+'g'+st.g;
       try{if(!cache[lk]){const r=await fetch('data/'+lk+'.json');if(!r.ok)throw 0;cache[lk]=await r.json();}}catch(e){st.len=1000;}}
     syncLen();if(st.len!==1000)loadLen(st.len);
@@ -392,6 +459,7 @@ async function init(){
   $('tau').oninput=e=>{st.tau=+e.target.value;$('tauOut').textContent=(st.tau/100).toFixed(2);paint();};
   $('selNodes').value=st.nodes;$('selNodes').onchange=e=>{st.nodes=e.target.value;paint();};
   $('fates').querySelectorAll('input[data-f]').forEach(b=>b.onchange=()=>{st.show[b.dataset.f]=b.checked;paint();});
+  $('core').onchange=e=>{st.core=e.target.checked;paint();};
   $('bg').onchange=e=>{st.bg=e.target.checked;paint();};
   const rest='<span><i class="sw" style="background:var(--muted);border-radius:50%;width:7px;height:7px"></i>Small gray dot: not on a recovered edge</span>';
   $('legTheme').innerHTML=THEMES.map((t,i)=>'<span><i class="sw" style="background:var(--t'+i+');border-radius:50%"></i>'+t+'</span>').join('')+rest;
@@ -399,7 +467,7 @@ async function init(){
   const mode=d=>{document.documentElement.dataset.theme=d?'dark':'light';$('mode').textContent=d?'Light':'Dark';};
   $('mode').onclick=()=>mode(document.documentElement.dataset.theme!=='dark');
   new MutationObserver(restyle).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-  let rt=null;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{for(const s of['ref','cand'])if(cy[s]){cy[s].resize();cy[s].fit(cy[s].elements(':visible'),24);}},120);}).observe($('cyRef'));
+  const ro=new ResizeObserver(()=>{for(const s of['ref','cand'])if(cy[s]){cy[s].resize();cy[s].fit(cy[s].elements(':visible'),24);hull(s);}});ro.observe($('cyRef'));ro.observe($('cyCand'));
   loadCell();
 }
 init();
