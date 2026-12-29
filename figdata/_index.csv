@@ -1,0 +1,11 @@
+file,figures,contents,rows
+peaks_TNL.csv,"Fig 1b, 4a","G2->G0 corpus recovered end to end, as a share of the 1095 edges of the entity corpus graph",12
+peaks_NL.csv,Fig 4,"G2->G0 corpus recovered end to end, as a share of the 4554 edges of NL-512",12
+peaks_HQ.csv,Fig 4,"G2->G0 corpus recovered end to end, as a share of the 4554 edges of NL-512",12
+coverage_G1_TNL.csv,"Fig 2a, 2b","G1->G0 share of the 1,095 corpus edges covered by the source graph",12
+coverage_G2_TNL.csv,Fig 2b,"G2->G0 share of the 1,095 corpus edges still covered after the round trip",12
+bands_TNL.csv,Fig 2c,G2->G1 decomposition of G1's edges; the three share columns sum to 1,12
+budget_by_edges.csv,Fig 3a,"long format, one row per cell; x = G1_edges, one series per arm",60
+brief_length_curves.csv,"Fig 3b, 3c",4 brief lengths x 2 theme counts x 5 granularities x 2 arms; mean and SD over 3 reps,80
+brief_length_by_size.csv,"Fig 3b, 3c","relations alleged and precision vs graph size, averaged over both arms and over the scope x granularity split; the SDs are the spread across those cells",28
+judge_classes.csv,Table 1,"LLM judge, unmatched relations (not a literal G1 edge) by size regime; the four class columns sum to 1",3

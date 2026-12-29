@@ -1,0 +1,19 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# inputs, caches and intermediate outputs
+data/
+kg/
+dynamics_out/
+horizon_out/
+figures/
+experiments/*cache/
+experiments/out*/**
+!experiments/out_spine/
+!experiments/out_spine/*.csv
+!experiments/out_crossmodel/
+!experiments/out_crossmodel/xm_quotient.csv
+!experiments/out_scope_battery/
+!experiments/out_scope_battery/length_sweep_*.csv

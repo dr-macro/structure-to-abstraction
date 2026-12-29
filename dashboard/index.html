@@ -1,0 +1,403 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Graph Linkage Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: one control band, a stat strip, then two linked graph panels (reference | candidate) and a detail drawer */
+:root{
+  --plane:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --hair:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.10); --accent:#2a78d6; --accent-ink:#ffffff;
+  --t0:#2a78d6; --t1:#eb6834; --t2:#1baf7a; --t3:#e87ba4; --t4:#a9a79f;
+  --covered:#0ca30c; --missed:#d03b3b; --absorbed:#fab219; --unreached:#c3c2b7;
+  --s4:#eda100;
+ 
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --plane:#0d0d0d; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
+  --hair:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10); --accent:#3987e5; --accent-ink:#ffffff;
+  --t0:#3987e5; --t1:#d95926; --t2:#199e70; --t3:#d55181; --t4:#5d5c57;
+  --covered:#0ca30c; --missed:#d03b3b; --absorbed:#fab219; --unreached:#4a4a46; --s4:#c98500;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --plane:#0d0d0d; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
+  --hair:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10); --accent:#3987e5; --accent-ink:#ffffff;
+  --t0:#3987e5; --t1:#d95926; --t2:#199e70; --t3:#d55181; --t4:#5d5c57;
+  --covered:#0ca30c; --missed:#d03b3b; --absorbed:#fab219; --unreached:#4a4a46; --s4:#c98500;
+  color-scheme:dark }
+body{background:var(--plane);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45;
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:none;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font-size:20px;font-weight:650;margin:0;text-wrap:balance}
+.lede{color:var(--ink2);max-width:78ch;margin:0}
+.band{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:12px 14px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
+.sizebar{position:sticky;top:8px;z-index:6;padding:8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.cy{position:relative}
+.fates{display:flex;flex-wrap:wrap;gap:4px 14px;padding:5px 0}
+.ctl{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ctl>span,.lab{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:7px;overflow:hidden}
+.seg button{font:inherit;background:transparent;color:var(--ink2);border:0;padding:5px 10px;cursor:pointer;border-left:1px solid var(--axis)}
+.seg button:first-child{border-left:0}
+.seg button:disabled{pointer-events:none}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:7px;padding:5px 8px;max-width:100%}
+.tau{display:flex;align-items:center;gap:8px}
+.tau output{font-variant-numeric:tabular-nums;min-width:3.2ch}
+.check{display:flex;align-items:center;gap:6px;color:var(--ink2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px}
+.stat b{display:block;font-size:22px;font-weight:650}
+.stat small{color:var(--ink2)}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 26px;margin-top:12px}
+.bar{display:flex;gap:2px;height:14px;border-radius:4px;overflow:hidden;background:var(--hair)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;color:var(--ink2);font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.sw.line{height:3px;width:16px}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.72fr);gap:14px;align-items:start}
+@media (max-width:1250px){.panels{grid-template-columns:1fr 1fr}.panels>.curve{grid-column:1/-1}}
+.panel{min-width:0;position:relative;display:flex;flex-direction:column;gap:8px}
+.panel h2{font-size:14px;font-weight:650;margin:0}
+.panel .sub{color:var(--ink2);font-size:12.5px}
+.cy{height:min(78vh,1000px);min-height:340px;border:1px solid var(--hair);border-radius:8px;background:var(--surface)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);padding:5px 8px;border-radius:6px;font-size:12px;max-width:280px;z-index:5}
+.detail h2{font-size:14px;margin:0 0 6px;font-weight:650}
+.detail p{margin:0 0 6px;color:var(--ink2);max-width:90ch}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--axis);border-radius:999px;padding:2px 9px;font-size:12.5px}
+.chip small{color:var(--muted);font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;color:var(--ink2)}
+.brief{color:var(--ink2);line-height:1.6;max-width:90ch;max-height:60vh;overflow:auto;margin-top:8px}.brief p{margin:0 0 8px}
+.briefband h2{font-size:14px;font-weight:650;margin:0 0 2px}.briefband .sub{color:var(--ink2);font-size:12.5px;margin:0;max-width:110ch}
+.msg{color:var(--ink2)}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.top>section{min-width:0}
+@media (max-width:1000px){.top{grid-template-columns:1fr}}
+.curve h2{font-size:14px;font-weight:650;margin:0 0 2px}
+.curve .sub{color:var(--ink2);font-size:12.5px;margin:0 0 8px;max-width:90ch}
+.curve svg{display:block;width:100%;height:auto}
+#curve{position:relative}
+.curve text{font-family:var(--sans);font-size:11.5px;fill:var(--ink2)}
+.curve .axis{stroke:var(--axis)}.curve .grid{stroke:var(--hair)}
+@media (max-width:860px){.panels{grid-template-columns:1fr}.panels>.curve{grid-column:auto}.cy{height:60vh}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Graph Linkage Explorer</h1>
+    <p class="lede">Put any two graphs from the pipeline side by side and see how the labels of one are matched to the other, which edges count as recovered, and why the rest do not. Click a node or an edge to see what it links to in the other graph.</p>
+  </header>
+
+  <div class="top">
+  <section class="band controls" aria-label="Controls">
+    <label class="ctl"><span>Reference graph (left)</span><select id="selRef"></select></label>
+    <label class="ctl"><span>Candidate graph (right)</span><select id="selCand"></select></label>
+    <div class="ctl"><span>Label matching</span><div class="seg" id="segDir">
+      <button type="button" data-v="r2c" title="Each reference node goes to its nearest candidate label. This is what the recovery curves in the paper use.">Reference → candidate</button>
+      <button type="button" data-v="c2r" title="Each candidate label goes to its nearest reference node.">Candidate → reference</button></div></div>
+    <label class="ctl"><span>Match threshold (cosine)</span><div class="tau"><input type="range" id="tau" min="35" max="80" step="1" value="45"><output id="tauOut">0.45</output></div></label>
+  </section>
+  </div>
+
+  <section class="band" aria-label="Summary">
+    <div class="stats" id="stats"></div>
+    <div class="bars">
+      <div><div class="lab" id="barRefLab">Reference edges</div><div class="bar" id="barRef"></div><div class="legend" id="legRef"></div></div>
+      <div><div class="lab" id="barCandLab">Candidate edges</div><div class="bar" id="barCand"></div><div class="legend" id="legCand"></div></div>
+    </div>
+  </section>
+
+  <section class="band controls sizebar" aria-label="G1 size and brief sample">
+    <div class="ctl"><span>Themes in G1</span><div class="seg" id="segS"></div></div>
+    <div class="ctl"><span>Nodes per theme</span><div class="seg" id="segG"></div></div>
+    <div class="ctl"><span>Brief sample</span><div class="seg" id="segR"></div></div>
+    <div class="ctl" title="Length the summariser was asked for. 130, 600 and 2,000 words exist for 1 and 4 themes only. The coverage curve on the right follows this choice."><span>Brief length (words)</span><div class="seg" id="segL"></div></div>
+    <div class="ctl"><span>Edges shown</span><div class="fates" id="fates">
+      <label class="check"><input type="checkbox" data-f="covered" checked><i class="sw line" style="background:var(--covered)"></i>Recovered</label>
+      <label class="check"><input type="checkbox" data-f="missed"><i class="sw line" style="background:var(--missed)"></i>Not linked</label>
+      <label class="check"><input type="checkbox" data-f="absorbed"><i class="sw line" style="background:var(--absorbed)"></i>Same node</label>
+      <label class="check"><input type="checkbox" data-f="unreached"><i class="sw line" style="background:var(--unreached)"></i>An end unmatched</label>
+      <label class="check" title="Edges whose box is unticked stay on screen as thin gray lines instead of disappearing."><input type="checkbox" id="bg" checked>Unticked edges as faint background</label></div></div>
+    <label class="ctl"><span>Nodes shown</span><select id="selNodes">
+      <option value="ends">Ends of the edges shown</option>
+      <option value="matched">Matched in the other graph</option>
+      <option value="all">All nodes</option></select></label>
+  </section>
+
+  <section class="panels">
+    <div class="panel"><h2 id="tRef">Reference</h2><div class="sub" id="sRef"></div><div class="cy" id="cyRef"></div></div>
+    <div class="panel"><h2 id="tCand">Candidate</h2><div class="sub" id="sCand"></div><div class="cy" id="cyCand"></div></div>
+  <section class="band curve" aria-label="Coverage curve">
+    <h2 id="curveTitle">Share of reference edges recovered as G1 grows</h2>
+    <p class="sub" id="curveSub"></p>
+    <div class="legend" id="curveLeg"></div>
+    <div id="curve"></div>
+  </section>
+  </section>
+  <div class="legend" id="legTheme"></div>
+
+  <section class="band detail" id="detail"><h2>Nothing selected</h2><p>Click a node to see which nodes it is matched to in the other graph. Click an edge to see which edges recover it, or which edges it recovers. Scroll to zoom; labels appear as you zoom in.</p></section>
+
+  <section class="band briefband"><h2>The brief this sample's G2 was extracted from</h2><p class="sub" id="briefSub"></p><div class="brief" id="brief"></div></section>
+  <p class="msg" id="msg">Loading graphs…</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+<script>
+const THEMES=['Hormuz and energy','Russia–Ukraine war','US–China rivalry','Currency and monetary policy','No theme'];
+const SHAPES=['ellipse','triangle','round-rectangle','diamond','ellipse'];
+const GNAME={g0:'G0: reference corpus graph',g1:'G1: source graph',g2s:'G2: single-pass extraction (paper)',
+  g2u:'G2: chunked 3-pass extraction, all pairs',g2uc:'G2: chunked 3-pass extraction, corroborated pairs only'};
+const ORDER=['g0','g1','g2s','g2u'];
+const base=id=>id==='g2uc'?'g2u':id;
+const REF_FATE={covered:'Recovered',missed:'Both ends matched, candidate does not link them',absorbed:'Both ends matched to the same candidate node',unreached:'An end has no match'};
+const CAND_FATE={covered:'Lands on a reference edge',missed:'Both ends matched, no reference edge between them',absorbed:'Both ends matched to the same reference node',unreached:'An end has no match'};
+const FATES=['covered','missed','absorbed','unreached'];
+const st={s:4,g:16,rep:0,len:1000,ref:'g0',cand:'g2u',dir:'r2c',tau:45,nodes:'all',sel:null,bg:true,show:{covered:true,missed:false,absorbed:false,unreached:false}};
+let G0=null,INDEX=[],CELL=null,cache={},cy={ref:null,cand:null},shown={ref:null,cand:null},K=null,COL={};
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function readColors(){const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
+  COL={ink:v('--ink'),ink2:v('--ink2'),surface:v('--surface'),theme:[0,1,2,3,4].map(i=>v('--t'+i)),
+       muted:v('--muted'),covered:v('--covered'),missed:v('--missed'),absorbed:v('--absorbed'),unreached:v('--unreached')};}
+
+let REPSRC=null;   // set while the coverage curve is computed: the briefs of the cell being scored
+function lenCell(){return st.len===1000?null:(cache['L'+st.len+'_s'+st.s+'g'+st.g]||null);}
+function rep(){const lc=lenCell(),R=REPSRC||((lc&&CELL.s===lc.s&&CELL.g===lc.g)?lc.reps:CELL.reps);return R.find(r=>r.rep===st.rep)||R[0];}
+function getGraph(id){
+  if(id==='g0')return G0; if(id==='g1')return CELL.g1;
+  const r=rep(); if(id==='g2s')return r.g2s; if(id==='g2u')return r.g2u;
+  if(!r._uc)r._uc=Object.assign({},r.g2u,{edges:r.g2u.edges.filter(e=>e[2]===1)}); return r._uc;}
+function mapsFor(refId,candId){
+  const a=base(refId),b=base(candId),ia=ORDER.indexOf(a),ib=ORDER.indexOf(b),lo=ia<ib?a:b,hi=ia<ib?b:a;
+  const key='m_'+lo+'_'+hi,m=(key==='m_g0_g1')?CELL[key]:rep()[key];
+  return ia<ib?{r2c:m.ab,c2r:m.ba}:{r2c:m.ba,c2r:m.ab};}
+const ek=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+
+function renderBrief(){
+  const txt=rep().brief||'';
+  $('briefSub').textContent=txt.split(/\s+/).filter(Boolean).length.toLocaleString('en-US')+' words, written by the summarizer from G1 alone.';
+  $('brief').innerHTML=txt.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>'<p>'+esc(l)+'</p>').join('');}
+
+function compute(){
+  const R=getGraph(st.ref),C=getGraph(st.cand),{r2c,c2r}=mapsFor(st.ref,st.cand);
+  const RL=R.labels.map(()=>[]),CL=C.labels.map(()=>[]),sim=new Map();
+  if(st.dir==='r2c')r2c.forEach(([j,v],r)=>{if(j>=0&&v>=st.tau){RL[r].push(j);CL[j].push(r);sim.set(r+'>'+j,v);}});
+  else c2r.forEach(([j,v],c)=>{if(j>=0&&v>=st.tau){RL[j].push(c);CL[c].push(j);sim.set(j+'>'+c,v);}});
+  const cKey=new Map();C.edges.forEach((e,k)=>cKey.set(ek(e[0],e[1]),k));
+  const rf=[],rcov=[],ccov=C.edges.map(()=>[]);
+  R.edges.forEach((e,k)=>{const A=RL[e[0]],B=RL[e[1]];
+    if(!A.length||!B.length){rf.push('unreached');rcov.push([]);return;}
+    const cov=new Set();for(const a of A)for(const b of B){if(a===b)continue;const kk=cKey.get(ek(a,b));if(kk!==undefined)cov.add(kk);}
+    if(cov.size){rf.push('covered');cov.forEach(kk=>ccov[kk].push(k));}
+    else rf.push(A.some(a=>B.includes(a))?'absorbed':'missed');
+    rcov.push([...cov]);});
+  const cf=C.edges.map((e,k)=>{if(ccov[k].length)return'covered';const A=CL[e[0]],B=CL[e[1]];
+    if(!A.length||!B.length)return'unreached';return A.some(a=>B.includes(a))?'absorbed':'missed';});
+  return{R,C,RL,CL,sim,rf,cf,rcov,ccov};}
+
+const nodeCol=e=>COL.theme[e.data('theme')];
+function cyStyle(){return[
+  {selector:'node.n',style:{'background-color':e=>e.data('rec')?nodeCol(e):COL.muted,
+    'border-color':()=>COL.surface,'border-width':e=>e.data('rec')?1:0,shape:'ellipse',opacity:1,
+    width:e=>e.data('rec')?10+3.2*Math.sqrt(e.data('deg')):7,height:e=>e.data('rec')?10+3.2*Math.sqrt(e.data('deg')):7,
+    label:e=>e.data('rec')?e.data('label'):'','font-size':9,'min-zoomed-font-size':8,color:()=>COL.ink,'text-outline-color':()=>COL.surface,
+    'text-outline-width':2,'text-valign':'top','text-margin-y':-2,'font-family':'system-ui, sans-serif'}},
+  {selector:'edge',style:{'line-color':e=>COL[e.data('fate')],width:e=>e.data('fate')==='covered'?2.2:1.2,
+    opacity:e=>e.data('fate')==='unreached'?0.45:0.9,'curve-style':'haystack','overlay-padding':5}},
+  {selector:'edge.bg',style:{'line-color':()=>COL.muted,width:0.8,opacity:0.28}},
+  {selector:'.gone',style:{display:'none'}},
+  {selector:'.dim',style:{opacity:0.1,'text-opacity':0}},
+  {selector:'node.hl',style:{opacity:1,'text-opacity':1,'border-color':()=>COL.ink,'border-width':3,'font-size':11,'min-zoomed-font-size':0,'z-index':9}},
+  {selector:'edge.hl',style:{width:4.5,opacity:1,'z-index':9}}];}
+
+function build(side,id,G){
+  const deg=G.labels.map(()=>0);G.edges.forEach(e=>{deg[e[0]]++;deg[e[1]]++;});
+  const S=62*Math.sqrt(G.labels.length)+260,els=[];
+  G.labels.forEach((l,i)=>els.push({group:'nodes',classes:'n',data:{id:'n'+i,i,label:l,theme:G.theme[i],deg:deg[i],linked:false,rec:false},
+    position:{x:G.pos[i][0]*S,y:G.pos[i][1]*S}}));
+  G.edges.forEach((e,k)=>els.push({group:'edges',data:{id:'e'+k,k,source:'n'+e[0],target:'n'+e[1],fate:'unreached'}}));
+  if(cy[side])cy[side].destroy();
+  const c=cytoscape({container:$(side==='ref'?'cyRef':'cyCand'),elements:els,layout:{name:'preset'},style:cyStyle(),
+    wheelSensitivity:0.25,minZoom:0.03,maxZoom:6,boxSelectionEnabled:false,autoungrabify:true});
+  cy[side]=c;shown[side]=id+'|'+st.s+'|'+st.g+'|'+st.rep+'|'+st.len;
+  c.on('tap','node',ev=>select(side,'node',ev.target.data('i')));
+  c.on('tap','edge',ev=>select(side,'edge',ev.target.data('k')));
+  c.on('tap',ev=>{if(ev.target===c)select(null);});
+  const wrap=c.container().parentElement;let tip=null;
+  c.on('mouseover','node,edge',ev=>{const t=ev.target,G2=getGraph(st[side]);let txt;
+    if(t.isNode())txt=t.data('label')+' · '+THEMES[t.data('theme')]+' · '+t.data('deg')+' edges';
+    else{const e=G2.edges[t.data('k')];txt=G2.labels[e[0]]+' — '+G2.labels[e[1]];
+      if(base(st[side])==='g2s'&&e[2])txt+=' · “'+e[2]+'”';
+      if(base(st[side])==='g2u')txt+=' · '+(e[2]?'corroborated':'single mention')+', stated '+e[3]+'×';
+      txt+=' · '+(side==='ref'?REF_FATE:CAND_FATE)[t.data('fate')];}
+    tip=document.createElement('div');tip.className='tip';tip.textContent=txt;wrap.appendChild(tip);
+    const p=ev.renderedPosition,box=c.container();tip.style.left=Math.min(p.x+12,box.clientWidth-200)+'px';tip.style.top=(box.offsetTop+p.y+12)+'px';});
+  c.on('mouseout','node,edge',()=>{if(tip){tip.remove();tip=null;}});
+  c.on('viewport',()=>{if(tip){tip.remove();tip=null;}});
+}
+
+function paint(){
+  K=compute();
+  for(const side of['ref','cand']){const id=st[side],G=side==='ref'?K.R:K.C;
+    if(shown[side]!==id+'|'+st.s+'|'+st.g+'|'+st.rep+'|'+st.len)build(side,id,G);
+    const L=side==='ref'?K.RL:K.CL,F=side==='ref'?K.rf:K.cf,c=cy[side];
+    const recN=new Set();G.edges.forEach((e,k)=>{if(F[k]==='covered'){recN.add(e[0]);recN.add(e[1]);}});
+    c.batch(()=>{c.nodes('.n').forEach(n=>{n.data('linked',L[n.data('i')].length>0);n.data('rec',recN.has(n.data('i')));
+        });
+      const onEdge=new Set();G.edges.forEach((e,k)=>{if(st.show[F[k]]){onEdge.add(e[0]);onEdge.add(e[1]);}});
+      c.nodes('.n').forEach(n=>{const i=n.data('i');n.toggleClass('gone',st.nodes==='ends'?!onEdge.has(i):st.nodes==='matched'?!L[i].length:false);});
+      c.edges().forEach(e=>{e.data('fate',F[e.data('k')]);const off=!st.show[F[e.data('k')]];e.toggleClass('gone',off&&!st.bg);e.toggleClass('bg',off&&st.bg);});
+});
+    c.fit(c.elements(':visible'),24);}
+  summary();highlight();drawCurve();}
+
+const GR=[4,8,16,32,64],SCOL=['--t0','--t1','--t2','--s4'];
+let curveLoaded=0;
+function recallFor(cell,r,reps){const c0=CELL,r0=st.rep;CELL=cell;st.rep=r.rep;REPSRC=reps||cell.reps;let k;try{k=compute();}finally{CELL=c0;st.rep=r0;REPSRC=null;}
+  return k.R.edges.length?k.rf.filter(f=>f==='covered').length/k.R.edges.length:0;}
+function drawCurve(){
+  const el=$('curve');if(!el||!CELL)return;
+  const pts=[],ref=[],alt=st.len!==1000;let ymax=0;
+  const stat=(c,reps)=>{const v=reps.map(r=>recallFor(c,r,reps)),m=v.reduce((a,b)=>a+b,0)/v.length;ymax=Math.max(ymax,m);return{s:c.s,g:c.g,m,lo:Math.min(...v),hi:Math.max(...v),n:v.length};};
+  for(const s of[1,2,3,4])for(const g of GR){const c=cache['s'+s+'g'+g];if(!c)continue;
+    if(!alt){pts.push(stat(c,c.reps));continue;}
+    const lc=cache['L'+st.len+'_s'+s+'g'+g];if(lc&&lc.reps.length){pts.push(stat(c,lc.reps));ref.push(stat(c,c.reps));}}
+  $('curveTitle').textContent='Share of '+GNAME[st.ref].split(':')[0]+' edges recovered by '+GNAME[st.cand].split(':')[0]+' as G1 grows';
+  $('curveSub').textContent=GNAME[st.cand]+' against '+GNAME[st.ref]+'. Matching: '+(st.dir==='r2c'?'reference → candidate':'candidate → reference')+
+    ', cosine ≥ '+(st.tau/100).toFixed(2)+'. Each point is the mean of the cell\'s '+st.len.toLocaleString('en-US')+'-word briefs. The ringed point is the cell shown above.'+(alt?' Thin dashed lines: the same cells with 1,000-word briefs. Briefs of this length exist for 1 and 4 themes only.':'')+
+    (curveLoaded<20?' Loading the other sizes: '+curveLoaded+' of 20.':'');
+  $('curveLeg').innerHTML=(alt?[1,4]:[1,2,3,4]).map(s=>'<span><i class="sw line" style="background:var('+SCOL[s-1]+')"></i>'+s+' theme'+(s>1?'s':'')+'</span>').join('');
+  const W=480,H=400,L=46,R=14,T=14,B=38,step=ymax>0.5?0.2:ymax>0.2?0.1:ymax>0.08?0.05:0.02,top=Math.max(step,Math.ceil((ymax*1.08)/step)*step);
+  const X=n=>L+(W-L-R)*(Math.log2(n)-2)/6,Y=v=>T+(H-T-B)*(1-v/top);
+  let h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Recovered share of reference edges by G1 size in nodes, one line per theme count">';
+  for(let v=0;v<=top+1e-9;v+=step)h+='<line class="'+(v?'grid':'axis')+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+(100*v).toFixed(step<0.05?0:0)+'%</text>';
+  [4,8,16,32,64,128,256].forEach(g=>h+='<text x="'+X(g)+'" y="'+(H-B+16)+'" text-anchor="middle">'+g+'</text>');
+  h+='<text x="'+(L+(W-L-R)/2)+'" y="'+(H-4)+'" text-anchor="middle">G1 size (nodes, log scale)</text>';
+  for(const s of[1,4]){const q=ref.filter(p=>p.s===s);if(q.length)h+='<polyline fill="none" stroke="var('+SCOL[s-1]+')" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.6" points="'+q.map(p=>X(p.s*p.g)+','+Y(p.m)).join(' ')+'"/>';}
+  for(const s of[1,2,3,4]){const q=pts.filter(p=>p.s===s);if(!q.length)continue;const col='var('+SCOL[s-1]+')';
+    h+='<polyline fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" points="'+q.map(p=>X(p.s*p.g)+','+Y(p.m)).join(' ')+'"/>';
+    q.forEach(p=>{const cur=p.s===st.s&&p.g===st.g;
+      h+='<circle cx="'+X(p.s*p.g)+'" cy="'+Y(p.m)+'" r="'+(cur?6.5:4)+'" fill="'+col+'" stroke="var('+(cur?'--ink':'--surface')+')" stroke-width="2"/>'+
+         '<circle class="hit" cx="'+X(p.s*p.g)+'" cy="'+Y(p.m)+'" r="12" fill="transparent" data-t="'+p.s+' theme'+(p.s>1?'s':'')+' × '+p.g+' per theme (N='+(p.s*p.g)+'): '+(100*p.m).toFixed(1)+'%, range '+(100*p.lo).toFixed(1)+'–'+(100*p.hi).toFixed(1)+'% over '+p.n+' briefs"/>';});
+}
+  el.innerHTML=h+'</svg>';
+  el.querySelectorAll('.hit').forEach(c=>{c.addEventListener('mouseenter',ev=>{const t=document.createElement('div');t.className='tip';t.textContent=c.dataset.t;el.appendChild(t);
+      const b=el.getBoundingClientRect(),q=c.getBoundingClientRect();t.style.left=Math.max(0,Math.min(q.left-b.left+14,b.width-290))+'px';t.style.top=(q.top-b.top+22)+'px';});
+    c.addEventListener('mouseleave',()=>el.querySelectorAll('.tip').forEach(x=>x.remove()));});
+}
+async function loadLen(len){for(const s of[1,4])for(const g of GR){const k='L'+len+'_s'+s+'g'+g;
+    try{if(!cache[k]){const r=await fetch('data/'+k+'.json');if(r.ok)cache[k]=await r.json();}}catch(e){}}
+  if(st.len===len)drawCurve();}
+async function loadAll(){
+  for(const s of[1,2,3,4])for(const g of GR){const key='s'+s+'g'+g;
+    try{if(!cache[key])cache[key]=await(await fetch('data/'+key+'.json')).json();}catch(e){}
+    curveLoaded++;if(curveLoaded%5===0||curveLoaded===20)drawCurve();}
+}
+function pct(a,b){return b?(100*a/b).toFixed(1)+'%':'–';}
+function summary(){
+  const{R,C,RL,CL,rf,cf}=K,cnt=F=>FATES.map(f=>F.filter(x=>x===f).length),rc=cnt(rf),cc=cnt(cf);
+  const rl=RL.filter(x=>x.length).length,cl=CL.filter(x=>x.length).length;
+  $('stats').innerHTML=[
+    [pct(rc[0],R.edges.length),'of reference edges recovered ('+rc[0]+' of '+R.edges.length+')'],
+    [pct(cc[0],C.edges.length),'of candidate edges land on a reference edge ('+cc[0]+' of '+C.edges.length+')'],
+    [pct(rl,R.labels.length),'of reference nodes have a match ('+rl+' of '+R.labels.length+')'],
+    [pct(cl,C.labels.length),'of candidate nodes have a match ('+cl+' of '+C.labels.length+')'],
+    [(st.s*st.g)+' nodes','in G1: '+st.s+' theme'+(st.s>1?'s':'')+' × '+st.g+' per theme']
+  ].map(([b,s])=>'<div class="stat"><b>'+b+'</b><small>'+s+'</small></div>').join('');
+  const bar=(el,leg,c,tot,names)=>{$(el).innerHTML=FATES.map((f,i)=>c[i]?'<i style="flex:'+c[i]+';background:var(--'+f+')" title="'+names[f]+': '+c[i]+'"></i>':'').join('');
+    $(leg).innerHTML=FATES.map((f,i)=>'<span><i class="sw" style="background:var(--'+f+')"></i>'+names[f]+' <b>'+c[i]+'</b></span>').join('');};
+  bar('barRef','legRef',rc,R.edges.length,REF_FATE);bar('barCand','legCand',cc,C.edges.length,CAND_FATE);
+  $('barRefLab').textContent='Reference edges ('+R.edges.length+')';$('barCandLab').textContent='Candidate edges ('+C.edges.length+')';
+  $('tRef').textContent=GNAME[st.ref];$('tCand').textContent=GNAME[st.cand];
+  const shown_=(side,G)=>'Showing '+cy[side].nodes('.n').filter(n=>!n.hasClass('gone')).length+' of '+G.labels.length+' nodes and '+cy[side].edges().filter(e=>!e.hasClass('gone')&&!e.hasClass('bg')).length+' of '+G.edges.length+' edges.';
+  $('sRef').textContent=shown_('ref',R)+' Large coloured nodes are on a recovered edge.';
+  $('sCand').textContent=shown_('cand',C)+' Large coloured nodes are on an edge that lands on a reference edge.';
+  renderBrief();}
+
+function select(side,type,i){st.sel=side?{side,type,i}:null;highlight(true);}
+function chips(G,idx,simOf){const m=idx.slice(0,60).map(j=>'<span class="chip">'+esc(G.labels[j])+(simOf?' <small>'+(simOf(j)/100).toFixed(2)+'</small>':'')+'</span>').join('');
+  return '<div class="chips">'+m+(idx.length>60?'<span class="chip">+'+(idx.length-60)+' more</span>':'')+'</div>';}
+function echips(G,ks){return '<div class="chips">'+ks.slice(0,40).map(k=>'<span class="chip">'+esc(G.labels[G.edges[k][0]])+' — '+esc(G.labels[G.edges[k][1]])+'</span>').join('')+(ks.length>40?'<span class="chip">+'+(ks.length-40)+' more</span>':'')+'</div>';}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function highlight(zoom){
+  for(const s of['ref','cand'])if(cy[s])cy[s].elements().removeClass('dim hl');
+  const real=c=>c.elements('.n, edge');
+  const d=$('detail'),sel=st.sel;
+  if(!sel||!K){d.innerHTML='<h2>Nothing selected</h2><p>Click a node to see which nodes it is matched to in the other graph. Click an edge to see which edges recover it, or which edges it recovers. Scroll to zoom; labels appear as you zoom in.</p>';return;}
+  const me=sel.side,ot=me==='ref'?'cand':'ref',Gm=me==='ref'?K.R:K.C,Go=me==='ref'?K.C:K.R;
+  const Lm=me==='ref'?K.RL:K.CL,simOf=(a,b)=>me==='ref'?K.sim.get(a+'>'+b):K.sim.get(b+'>'+a);
+  let mine=cy[me].collection(),other=cy[ot].collection(),html='';
+  if(sel.type==='node'){
+    if(sel.i>=Gm.labels.length){st.sel=null;return highlight();}
+    const links=Lm[sel.i];mine=cy[me].$id('n'+sel.i);links.forEach(j=>other=other.union(cy[ot].$id('n'+j)));
+    html='<h2>'+esc(Gm.labels[sel.i])+'</h2><p>'+(me==='ref'?'Reference':'Candidate')+' node, '+THEMES[Gm.theme[sel.i]]+'. '+
+      (links.length?'Matched to '+links.length+' node'+(links.length>1?'s':'')+' in the '+(ot==='ref'?'reference':'candidate')+' (cosine shown):':'No match at this threshold.')+'</p>'+
+      (links.length?chips(Go,links,j=>simOf(sel.i,j)):'');
+  }else{
+    if(sel.i>=Gm.edges.length){st.sel=null;return highlight();}
+    const e=Gm.edges[sel.i],fate=(me==='ref'?K.rf:K.cf)[sel.i],ks=(me==='ref'?K.rcov:K.ccov)[sel.i];
+    mine=cy[me].$id('e'+sel.i).union(cy[me].$id('n'+e[0])).union(cy[me].$id('n'+e[1]));
+    ks.forEach(k=>{const o=cy[ot].$id('e'+k);other=other.union(o).union(o.connectedNodes());});
+    [e[0],e[1]].forEach(n=>Lm[n].forEach(j=>other=other.union(cy[ot].$id('n'+j))));
+    html='<h2>'+esc(Gm.labels[e[0]])+' — '+esc(Gm.labels[e[1]])+'</h2><p>'+(me==='ref'?'Reference':'Candidate')+' edge. '+(me==='ref'?REF_FATE:CAND_FATE)[fate]+'.</p>';
+    if(ks.length)html+='<p>'+(me==='ref'?'Recovered by '+ks.length+' candidate edge'+(ks.length>1?'s':''):'Recovers '+ks.length+' reference edge'+(ks.length>1?'s':''))+':</p>'+echips(Go,ks);
+    for(const n of[e[0],e[1]])html+='<p>“'+esc(Gm.labels[n])+'” is matched to '+(Lm[n].length||'no')+' node'+(Lm[n].length===1?'':'s')+':</p>'+(Lm[n].length?chips(Go,Lm[n],j=>simOf(n,j)):'');
+  }
+  real(cy[me]).not(mine).addClass('dim');mine.addClass('hl');
+  real(cy[ot]).not(other).addClass('dim');other.addClass('hl');
+  d.innerHTML=html;
+  if(zoom&&other.length){if(reduce)cy[ot].fit(other,70);else cy[ot].animate({fit:{eles:other,padding:70}},{duration:280});}
+}
+
+function seg(id,vals,cur,fn,fmt){const el=$(id);el.innerHTML='';vals.forEach(v=>{const b=document.createElement('button');b.type='button';
+  b.textContent=fmt?fmt(v):v;b.setAttribute('aria-pressed',String(v===cur()));b.onclick=()=>{fn(v);[...el.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');};el.appendChild(b);});}
+function fillSelects(){
+  const opt=(ids,cur)=>ids.map(i=>'<option value="'+i+'"'+(i===cur?' selected':'')+'>'+GNAME[i]+'</option>').join('');
+  $('selRef').innerHTML=opt(['g0','g1','g2s','g2u'],st.ref);
+  $('selCand').innerHTML=opt(['g1','g2s','g2u','g2uc','g0'].filter(i=>base(i)!==base(st.ref)),st.cand);}
+function syncLen(){const ok=st.s===1||st.s===4;[...$('segL').children].forEach((b,i)=>{const v=[130,600,1000,2000][i];
+  b.disabled=!ok&&v!==1000;b.style.opacity=b.disabled?0.35:1;b.style.cursor=b.disabled?'not-allowed':'pointer';b.setAttribute('aria-pressed',String(v===st.len));});}
+async function loadCell(){
+  const key='s'+st.s+'g'+st.g;$('msg').textContent='Loading '+key+'…';
+  try{if(!cache[key])cache[key]=await(await fetch('data/'+key+'.json')).json();CELL=cache[key];
+    if(st.len!==1000){const lk='L'+st.len+'_s'+st.s+'g'+st.g;
+      try{if(!cache[lk]){const r=await fetch('data/'+lk+'.json');if(!r.ok)throw 0;cache[lk]=await r.json();}}catch(e){st.len=1000;}}
+    syncLen();if(st.len!==1000)loadLen(st.len);
+    if(!CELL.reps.some(r=>r.rep===st.rep))st.rep=CELL.reps[0].rep;
+    st.sel=null;$('msg').textContent='';paint();if(!loadAll.started){loadAll.started=true;loadAll();}}
+  catch(err){$('msg').textContent='Could not load '+key+': '+err.message;}}
+
+async function init(){
+  readColors();
+  try{G0=await(await fetch('data/g0.json')).json();INDEX=await(await fetch('data/index.json')).json();}
+  catch(err){$('msg').textContent='Could not load the graph data: '+err.message;return;}
+  seg('segS',[1,2,3,4],()=>st.s,v=>{st.s=v;loadCell();});
+  seg('segG',[4,8,16,32,64],()=>st.g,v=>{st.g=v;loadCell();});
+  seg('segR',[0,1,2],()=>st.rep,v=>{st.rep=v;st.sel=null;paint();},v=>v+1);
+  seg('segL',[130,600,1000,2000],()=>st.len,v=>{st.len=v;loadCell();},v=>v.toLocaleString('en-US'));
+  [...$('segDir').children].forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.v===st.dir));
+    b.onclick=()=>{st.dir=b.dataset.v;[...$('segDir').children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));paint();};});
+  fillSelects();
+  $('selRef').onchange=e=>{st.ref=e.target.value;if(base(st.cand)===base(st.ref))st.cand=st.ref==='g2s'?'g2u':'g2s';st.sel=null;fillSelects();paint();};
+  $('selCand').onchange=e=>{st.cand=e.target.value;st.sel=null;paint();};
+  $('tau').oninput=e=>{st.tau=+e.target.value;$('tauOut').textContent=(st.tau/100).toFixed(2);paint();};
+  $('selNodes').value=st.nodes;$('selNodes').onchange=e=>{st.nodes=e.target.value;paint();};
+  $('fates').querySelectorAll('input[data-f]').forEach(b=>b.onchange=()=>{st.show[b.dataset.f]=b.checked;paint();});
+  $('bg').onchange=e=>{st.bg=e.target.checked;paint();};
+  const rest='<span><i class="sw" style="background:var(--muted);border-radius:50%;width:7px;height:7px"></i>Small gray dot: not on a recovered edge</span>';
+  $('legTheme').innerHTML=THEMES.map((t,i)=>'<span><i class="sw" style="background:var(--t'+i+');border-radius:50%"></i>'+t+'</span>').join('')+rest;
+  const restyle=()=>{readColors();for(const s of['ref','cand'])if(cy[s])cy[s].style().update();};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',restyle);
+  new MutationObserver(restyle).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  let rt=null;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{for(const s of['ref','cand'])if(cy[s]){cy[s].resize();cy[s].fit(cy[s].elements(':visible'),24);}},120);}).observe($('cyRef'));
+  loadCell();
+}
+init();
+</script>
+
+</body></html>

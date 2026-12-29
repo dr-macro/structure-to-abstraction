@@ -1,0 +1,421 @@
+arm,s,g,rep,N,regime,subj,obj,a_lab,b_lab,heuristic,grounded,llm_label
+HQ,4,4,0,16,small,Shrunk tanker supply status (path B),commercial shipping volume,tanker supply status,commercial shipping volume,abstractive,1,path-supported
+HQ,4,4,0,16,small,"Multiple nodes transmitting similar signals (metrics, level, pricing)",shocks to amplify through redundancy,,,ungroundable,0,abstractive
+HQ,4,4,0,16,small,The situation,two tightly coupled subsystems: a physical energy/shipping subsystem and a financial/monetary sentiment subsystem,,,ungroundable,0,abstractive
+HQ,4,4,0,16,small,disruptions in physical flows,financial markets,,,ungroundable,0,abstractive
+TNL,3,4,0,12,small,Iran,the energy cluster,,,ungroundable,0,abstractive
+TNL,3,4,0,12,small,oil,oil prices,oil,oil prices,derivable,1,path-supported
+NL,4,4,1,16,small,Escalatory incidents that damage or threaten infrastructure,oil supply flow,escalation risk perception,oil supply flow,derivable,1,path-supported
+NL,4,4,1,16,small,Reduced cross-border cooperation,ai infrastructure capital,cross-border incident frequency,ai infrastructure capital,unsupported,1,unsupported
+NL,4,4,1,16,small,Cross-border incident frequency -> infrastructure capacity status -> oil supply flow -> oil price level -> inflation expectation trends -> monetary policy orientation -> capital flow dynamics -> ai infrastructure capital,security-driven shock propagation to technology investment outcomes,,,ungroundable,0,abstractive
+NL,4,4,1,16,small,"Shocks in any domain (maritime transit disruption, an escalation event, a sudden shift in regulatory posture, or abrupt capital flow reversal)","the system and produce broader inflationary, financial, and technological dislocations",,,ungroundable,0,abstractive
+NL,2,8,2,16,small,This situation,"tightly coupled feedbacks among energy-market variables, maritime logistics and infrastructure, military activity and presence, escalation dynamics and perceptions, and information operations",,,ungroundable,0,abstractive
+NL,2,8,2,16,small,logistics integrity status,market volatility,logistics integrity status,market price volatility,derivable,1,path-supported
+NL,2,8,2,16,small,managing the system,"maritime transit capacity, insurance premiums, infrastructure resilience, and information operations",,,ungroundable,0,unsupported
+NL,2,8,2,16,small,degradation of logistics integrity,oil supply flow,logistics integrity status,oil supply flow,derivable,1,path-supported
+TNL,1,8,0,8,small,Iran,production,,,ungroundable,0,abstractive
+TNL,1,8,0,8,small,Iran,market perceptions,,,ungroundable,0,abstractive
+TNL,1,8,0,8,small,Iran,exports,,,ungroundable,0,abstractive
+HQ,1,16,2,16,small,Reduced capacity and higher freight rates,tanker transit rate,spare shipping capacity,tanker transit rate,abstractive,1,abstractive
+HQ,1,16,2,16,small,System,reinforcing loops that can amplify disruptions,,,ungroundable,0,unsupported
+HQ,1,16,2,16,small,System,limited balancing mechanisms dependent on spare shipping capacity and financial availability,,,ungroundable,0,unsupported
+HQ,1,16,2,16,small,Flow reductions,daily supply shortfalls that raise global oil price,,,ungroundable,0,abstractive
+HQ,1,8,0,8,small,When ports are degraded or restricted,berthing delays rise,,,ungroundable,0,unsupported
+HQ,1,8,0,8,small,Higher incident rates,route deviations that lengthen transit times and increase costs,,,ungroundable,0,direct
+HQ,1,8,0,8,small,Price-driven incentives,tanker supply status in the original region by inducing repositioning,,,ungroundable,0,direct
+HQ,1,8,0,8,small,Constrained ports,route alteration rate,,,ungroundable,0,direct
+HQ,2,8,2,16,small,Maritime attack rate,acute disruption,,,ungroundable,0,abstractive
+HQ,2,8,2,16,small,Attacks,market price signals,,,ungroundable,0,direct
+HQ,2,8,2,16,small,shipping risk index,the compact set of interdependent maritime and energy variables,shipping risk index,oil export metrics,abstractive,1,abstractive
+HQ,2,8,2,16,small,Attacks,port impacts,,,ungroundable,0,abstractive
+TNL,2,4,1,8,small,Donald Trump,the energy and conflict clusters,,,ungroundable,0,abstractive
+TNL,2,4,1,8,small,Iran,the energy cluster,,,ungroundable,0,abstractive
+TNL,2,4,1,8,small,Strait of Hormuz,the Iran–oil linkage,,,ungroundable,0,unsupported
+TNL,1,16,1,16,small,federal reserve,inflation data,federal reserve,inflation data,abstractive,1,path-supported
+TNL,1,16,1,16,small,markets,wall street,markets,wall street,abstractive,1,path-supported
+TNL,1,16,1,16,small,inflation,united states dollar,inflation,united states dollar,abstractive,1,path-supported
+TNL,1,16,1,16,small,investors,gold,investors,gold,abstractive,1,path-supported
+NL,1,8,0,8,small,Oil price level,both an outcome and a driver,,,ungroundable,0,abstractive
+NL,1,8,0,8,small,Insurance premium level,security risk into commercial costs and operational constraints,,,ungroundable,0,abstractive
+NL,1,8,0,8,small,Reduced capacity,oil supply flow,,,ungroundable,0,direct
+NL,1,8,0,8,small,The graph,a tightly interlinked system coupling security and energy-market variables,,,ungroundable,0,abstractive
+NL,1,4,2,4,small,lower prices,incentives to expand supply,,,ungroundable,0,abstractive
+NL,1,4,2,4,small,the multiplicity of feedbacks,the potential for nonlinear responses,,,ungroundable,0,abstractive
+NL,1,4,2,4,small,maritime transit capacity,"physical, operational variable in the network",,,ungroundable,0,unsupported
+NL,1,4,2,4,small,surpluses,oil price level,,,ungroundable,0,abstractive
+HQ,3,4,1,12,small,finance-to-price feedback,investor sentiment and cross-border flows influence market liquidity and directly affect oil pricing,,,ungroundable,0,abstractive
+HQ,3,4,1,12,small,most consequential nodes,tanker supply status,,,ungroundable,0,unsupported
+HQ,3,4,1,12,small,financial-sentiment variables,foreign exchange volatility,investor sentiment analysis,foreign exchange volatility,derivable,1,path-supported
+HQ,3,4,1,12,small,physical oil movement variables,port closure probability,global oil price,port closure probability,derivable,1,abstractive
+HQ,1,8,1,8,small,As route alteration rate rises,fall,,,ungroundable,0,direct
+HQ,1,8,1,8,small,Themes that connect across this graph,"operational constraints, risk-driven adaptation, throughput-volume coupling, and market translation",,,ungroundable,0,abstractive
+HQ,1,8,1,8,small,Frequent route alterations,additional fuel and operational costs,,,ungroundable,0,unsupported
+HQ,1,8,1,8,small,Port operational condition,an upstream driver,,,ungroundable,0,abstractive
+NL,1,4,0,4,small,Oil supply flow --> oil price level,a canonical supply-to-price relationship in which physical availability impacts the market-clearing price,,,ungroundable,0,direct
+NL,1,4,0,4,small,Changes in any one node,the system via feedback loops sometimes stabilizing and sometimes amplifying disturbances,,,ungroundable,0,abstractive
+NL,1,4,0,4,small,Oil supply flow,the principal physical quantity connecting production and delivery constraints with market dynamics,,,ungroundable,0,abstractive
+NL,1,4,0,4,small,Oil price level,an outcome of other factors and a driver that feeds back into the system,,,ungroundable,0,abstractive
+NL,1,8,2,8,small,Bidirectional links between market price volatility and oil price level,dampening if system actors act to restore equilibrium,,,ungroundable,0,direct
+NL,1,8,2,8,small,Market responses feeding back into insurance and operations,further security adjustments,,,ungroundable,0,abstractive
+NL,1,8,2,8,small,Market responses,insurance and operational decisions,,,ungroundable,0,abstractive
+NL,1,8,2,8,small,Security events,maritime capacity,,,ungroundable,0,direct
+TNL,2,8,2,16,small,Oil price swings,regional security actions,,,ungroundable,0,abstractive
+TNL,2,8,2,16,small,Saudi Arabia,oil supply or availability,saudi arabia,oil prices,derivable,1,direct
+TNL,2,8,2,16,small,Russia and Ukraine,one another,,,ungroundable,0,direct
+TNL,2,8,2,16,small,"Donald Trump, Volodymyr Zelenskyy, and Iran",mutual influence edges,,,ungroundable,0,abstractive
+NL,3,4,2,12,small,Elevated security tensions,energy transit and infrastructure,escalation risk perception,infrastructure capacity status,derivable,1,abstractive
+NL,3,4,2,12,small,Principal levers for altering outcomes,"transit and infrastructure resilience, incident frequency and perception, monetary-policy orientation",,,ungroundable,0,abstractive
+NL,3,4,2,12,small,Information operations and infrastructure status,each other,,,ungroundable,0,direct
+NL,3,4,2,12,small,Feedback between information operations and infrastructure,physical disruptions and perceived risk environment,information operations strength,escalation risk perception,derivable,1,path-supported
+HQ,4,4,1,16,small,Because oil export metrics and global oil pricing exist in closed feedback loops with price level variables,both the physical constraint and the financial sentiment/flow side to prevent self-reinforcing escalation of prices,,,ungroundable,0,abstractive
+HQ,4,4,1,16,small,The two domains,multiple reinforcing feedbacks that tie oil price outcomes back into market sentiment and liquidity,,,ungroundable,0,abstractive
+HQ,4,4,1,16,small,Key variables in the physical domain,"global oil pricing, global oil price, and oil price level",,,ungroundable,0,abstractive
+HQ,4,4,1,16,small,Commercial shipping volume,global oil pricing,commercial shipping volume,global oil pricing,abstractive,1,path-supported
+NL,1,4,1,4,small,lower supply,oil price level upward,,,ungroundable,0,direct
+NL,1,4,1,4,small,maritime transit capacity,the infrastructural hinge,,,ungroundable,0,abstractive
+NL,1,4,1,4,small,"bidirectional links among oil price level, market price volatility, and oil supply flow",forming a triad of instantaneous mutual influence,,,ungroundable,0,abstractive
+NL,1,4,1,4,small,maritime transit capacity -> oil supply flow -> oil price level -> market price volatility,a multi-step pathway,,,ungroundable,0,path-supported
+TNL,1,16,2,16,small,influential voices and market behavior,realized outcomes,,,ungroundable,0,abstractive
+TNL,1,16,2,16,small,policy choices,currency movements,,,ungroundable,0,abstractive
+TNL,1,16,2,16,small,gold,policy responses,,,ungroundable,0,abstractive
+TNL,1,16,2,16,small,gold,currency responses,gold,interest rates,derivable,1,direct
+HQ,3,4,0,12,small,constrained tanker fleets,price effects of supply shocks,,,ungroundable,0,direct
+HQ,3,4,0,12,small,tanker availability,the physical movement of oil,,,ungroundable,0,path-supported
+HQ,3,4,0,12,small,reductions in crude export flow,the market,,,ungroundable,0,direct
+HQ,3,4,0,12,small,tanker supply and oil export metrics,potentially prolonging supply-side constraints,,,ungroundable,0,abstractive
+NL,2,8,0,16,small,information operations strength,the two cores,,,ungroundable,0,unsupported
+NL,2,8,0,16,small,oil price level,the energy theme,,,ungroundable,0,unsupported
+NL,2,8,0,16,small,several reinforcing loops,market price volatility and oil price level,,,ungroundable,0,abstractive
+NL,2,8,0,16,small,bidirectional links,energy-market stress and conflict dynamics can mutually reinforce,,,ungroundable,0,unsupported
+TNL,1,8,2,8,small,the Strait of Hormuz,a chokepoint influencing and influenced by other nodes,,,ungroundable,0,abstractive
+TNL,1,8,2,8,small,Saudi Arabia,a supply-side actor whose decisions or status are modeled to affect oil availability or production,,,ungroundable,0,abstractive
+TNL,1,8,2,8,small,"the Houthis, Iran, oil, and oil prices",a cyclical pathway,,,ungroundable,0,abstractive
+TNL,1,8,2,8,small,the Strait of Hormuz and oil,mutually influential,,,ungroundable,0,direct
+HQ,1,16,1,16,small,maritime attack rate,a primary exogenous driver in the graph,,,ungroundable,0,abstractive
+HQ,1,16,1,16,small,higher shipping costs,reduced exports,spare shipping capacity,refined product export,derivable,1,path-supported
+HQ,1,16,1,16,small,capacity reductions,tanker transit rate,spare shipping capacity,tanker transit rate,abstractive,1,direct
+HQ,1,16,1,16,small,propagation of shocks,global oil price,,,ungroundable,0,abstractive
+TNL,1,4,2,4,small,oil,oil prices,oil,oil prices,derivable,1,path-supported
+NL,1,16,2,16,small,security dynamics,premiums,,,ungroundable,0,direct
+NL,1,16,2,16,small,changes in any major node,multiple pathways affecting oil prices market volatility and physical throughput,,,ungroundable,0,abstractive
+NL,1,16,2,16,small,security dynamics,energy supply disruption,,,ungroundable,0,direct
+NL,1,16,2,16,small,market risk perception,security postures,,,ungroundable,0,direct
+HQ,1,4,1,4,small,Tanker availability,"the number of cargoes that can be loaded, in transit, and delivered",tanker supply status,commercial shipping volume,derivable,1,direct
+HQ,1,4,1,4,small,Commercial shipping volume,global oil pricing,commercial shipping volume,global oil pricing,derivable,1,path-supported
+HQ,1,4,1,4,small,Effects,commercial shipping volume -> oil export metrics -> tanker supply status -> global oil pricing,,,ungroundable,0,abstractive
+HQ,1,4,1,4,small,Oil export metrics,the central mediator for upstream influences and feedbacks,,,ungroundable,0,abstractive
+TNL,3,4,1,12,small,the United States,"strategic competition, conflict engagement, and influence over Iran",,,ungroundable,0,direct
+TNL,3,4,1,12,small,the Russia–Ukraine war,global energy through its influence on actors that affect oil,ukraine,oil prices,abstractive,1,abstractive
+TNL,3,4,1,12,small,the network of influences in the graph,dense bilateral linkages,,,ungroundable,0,abstractive
+TNL,3,4,1,12,small,This situation,energy and oil markets,,,ungroundable,0,abstractive
+HQ,3,4,2,12,small,Monitoring focus,vessel loss rate,,,ungroundable,0,abstractive
+HQ,3,4,2,12,small,"Physical disruptions (port closures, vessel losses)",oil export metrics,port closure probability,oil export metrics,abstractive,1,abstractive
+HQ,3,4,2,12,small,"Physical disruptions (port closures, vessel losses)",price,,,ungroundable,0,abstractive
+HQ,3,4,2,12,small,Monitoring focus,investor sentiment,,,ungroundable,0,abstractive
+NL,1,16,1,16,small,Military presence level,energy supply disruption,military presence level,energy supply disruption,abstractive,1,path-supported
+NL,1,16,1,16,small,Higher premiums,the cost and reduce the availability of shipping,,,ungroundable,0,direct
+NL,1,16,1,16,small,Tanker traffic volume,maritime transit capacity,tanker traffic volume,maritime transit capacity,abstractive,1,direct
+NL,1,16,1,16,small,Geopolitical bargaining intensity,conflict dynamics,,,ungroundable,0,unsupported
+HQ,1,4,0,4,small,tanker supply status -> oil export metrics -> tanker supply status,a reinforcing feedback loop that can produce oscillations,,,ungroundable,0,abstractive
+HQ,1,4,0,4,small,demand linkage,commercial shipping volume's influence on oil exports,,,ungroundable,0,direct
+HQ,1,4,0,4,small,high tanker availability,exporters to secure space more easily and increase the volume and regularity of shipments,tanker supply status,commercial shipping volume,derivable,1,unsupported
+HQ,1,4,0,4,small,regulatory or operational constraints,vessel utilization,,,ungroundable,0,unsupported
+HQ,2,4,2,8,small,shocks to ports or vessel safety,contractions in tanker supply,,,ungroundable,0,abstractive
+HQ,2,4,2,8,small,port closure probability and vessel loss rate,market risk premia,,,ungroundable,0,unsupported
+HQ,2,4,2,8,small,shocks to ports or vessel safety,upward pressure on global oil pricing,,,ungroundable,0,abstractive
+HQ,2,4,2,8,small,port closure probability,exported volumes,port closure probability,oil export metrics,abstractive,1,direct
+TNL,1,16,0,16,small,Foreign central banks' rate setting,Fed policy,,,ungroundable,0,path-supported
+TNL,1,16,0,16,small,Markets,central amplifier and transmitter of signals,,,ungroundable,0,abstractive
+TNL,1,16,0,16,small,Main dynamics,expectation-driven and reflexive,,,ungroundable,0,unsupported
+TNL,1,16,0,16,small,Markets,inflation data,markets,inflation data,derivable,1,path-supported
+NL,1,16,0,16,small,When perceptions of risk rise,falls,,,ungroundable,0,path-supported
+NL,1,16,0,16,small,Multiple feedback chains,rapid escalation,,,ungroundable,0,abstractive
+NL,1,16,0,16,small,Primary linkage points to monitor,insurance premium level,,,ungroundable,0,abstractive
+NL,1,16,0,16,small,Multiple feedback chains,stabilization,,,ungroundable,0,unsupported
+HQ,1,4,2,4,small,system,cascading effects and price volatility,,,ungroundable,0,unsupported
+HQ,1,4,2,4,small,tanker supply status,the operational readiness,,,ungroundable,0,unsupported
+HQ,1,4,2,4,small,tanker availability,chartering options,,,ungroundable,0,unsupported
+HQ,1,4,2,4,small,reduced effective supply expectations,higher prices,,,ungroundable,0,direct
+NL,3,4,0,12,small,Oil price increase,a more contractionary monetary policy orientation,oil price level,monetary policy orientation,derivable,1,path-supported
+NL,3,4,0,12,small,Reciprocal relationships between transit capacity and supply flow,a tightly coupled triad,,,ungroundable,0,abstractive
+NL,3,4,0,12,small,Reduced oil supply flow,the energy triad,,,ungroundable,0,abstractive
+TNL,1,64,2,64,medium,Talks to reopen the strait,oil demand forecast,closure of strait,oil demand forecast,derivable,1,path-supported
+TNL,1,64,2,64,medium,Iran,us-iran talks,iran,us-iran talks,derivable,1,direct
+TNL,1,64,2,64,medium,Oman,a broker and participant,,,ungroundable,0,abstractive
+TNL,1,64,2,64,medium,"Diplomatic processes (hormuz talks, deal between iran, us-iran talks, negotiators, iran talks)",primary pathways through which interactions may stabilize,,,ungroundable,0,abstractive
+HQ,4,8,1,32,medium,higher oil prices,market sentiment indices,global oil price,market sentiment index,unsupported,1,path-supported
+HQ,4,8,1,32,medium,maritime disruptions that constrain crude export flow and tanker supply status,supply chain disturbances,tanker supply status,supply chain disturbances,derivable,1,abstractive
+HQ,4,8,1,32,medium,market sentiment index,private capital flows,market sentiment index,private capital flows,abstractive,1,path-supported
+HQ,4,8,1,32,medium,global oil pricing,maritime-energy domain and financial markets,,,ungroundable,0,abstractive
+TNL,2,32,2,64,medium,"Cross-cutting actors (Iran, Donald Trump, Putin, Rubio, EU bodies)",the two clusters,,,ungroundable,0,abstractive
+TNL,2,32,2,64,medium,The graph,"a complex, interdependent landscape where Iran’s maritime influence and regional militant actors create maritime insecurity that affects oil flows and prices via the Strait of Hormuz and the Red Sea",,,ungroundable,0,abstractive
+TNL,2,32,2,64,medium,"Market variables (oil prices, United States stocks, The Wall Street)","political decisions (United States–Iran deal, hormuz deal, hormuz calls)",united states stocks,united states–iran deal,unsupported,1,abstractive
+TNL,2,32,2,64,medium,Latvia,"an informational, political, or secondary influence node connected to sanctions, Iran, and Ukraine",latvia,us-iran tension,unsupported,1,unsupported
+TNL,2,32,0,64,medium,Pakistan and Turkey,deterrence dynamics,,,ungroundable,0,direct
+TNL,2,32,0,64,medium,"External political actors (Donald Trump) and media/market indicators (the wall street, united states stocks)",perceptions and policy levers that affect both oil prices and diplomatic momentum,the wall street,oil prices,derivable,1,abstractive
+TNL,2,32,0,64,medium,Military incidents and political actors,feedback loops that propagate between the Middle East and the European conflict theatre,,,ungroundable,0,abstractive
+TNL,2,32,0,64,medium,Ukraine (and Zelenskiy),"Ukrainian drone attacks, drone development/use",volodymyr zelenskyy,ukrainian drone attack,derivable,1,direct
+TNL,1,64,1,64,medium,Iran,Key driver,,,ungroundable,0,abstractive
+TNL,1,64,1,64,medium,the Strait of Hormuz,international political dynamics,,,ungroundable,0,abstractive
+TNL,1,64,1,64,medium,"Donald Trump, gulf states, and planned strikes",a cluster where political decisions influence probability of strikes on Iran,donald trump,us-iran tension,derivable,1,abstractive
+TNL,1,64,1,64,medium,Iran’s domestic posture and external interactions,talks with the United States,iran's foreign minister,us-iran talks,derivable,1,abstractive
+HQ,4,16,2,64,medium,financial stress,physical recovery,,,ungroundable,0,unsupported
+HQ,4,16,2,64,medium,physical energy flows,reinforcing and balancing feedbacks,,,ungroundable,0,abstractive
+HQ,4,16,2,64,medium,port operational condition deterioration,backlogs and cascading delays,port operational condition,average tanker delay,abstractive,1,path-supported
+HQ,4,16,2,64,medium,key risk drivers,vessel loss rate,investor risk appetite,vessel loss rate,derivable,1,abstractive
+TNL,4,8,2,32,medium,market moves into or out of gold,the Fed's reaction function,,,ungroundable,0,abstractive
+TNL,4,8,2,32,medium,"the Russia-Ukraine war (through Ukraine, Russia, drone attacks and EU and US involvement)",global risk perceptions and market volatility,,,ungroundable,0,abstractive
+TNL,4,8,2,32,medium,The United States,other regional actors,,,ungroundable,0,abstractive
+TNL,4,8,2,32,medium,the Fed’s decisions on interest rates,the value of the US dollar,interest rates,us dollar,derivable,1,path-supported
+HQ,3,16,0,48,medium,dampeners,reassured market liquidity and credit conditions,,,ungroundable,0,unsupported
+HQ,3,16,0,48,medium,tanker transit rate,physical flow,tanker transit rate,capital flow variability,unsupported,1,direct
+HQ,3,16,0,48,medium,when market liquidity is impaired,falls,,,ungroundable,0,unsupported
+HQ,3,16,0,48,medium,global oil pricing,spare capacity,global oil pricing,spare shipping capacity,abstractive,1,path-supported
+TNL,3,16,2,48,medium,Kevin Warsh,interest rates,kevin warsh,interest rates,derivable,1,direct
+TNL,3,16,2,48,medium,Gold and the united states dollar,channels through which market reactions propagate into inflation measures and Fed choices,united states dollar,inflation data,derivable,1,abstractive
+TNL,3,16,2,48,medium,QatarEnergy,energy players to monetary policy,,,ungroundable,0,unsupported
+TNL,3,16,2,48,medium,Kevin Warsh,wall street,kevin warsh,wall street,derivable,1,direct
+NL,2,16,2,32,medium,Energy supply deficits and disruption,escalation risk perception,energy supply disruption,escalation risk perception,derivable,1,abstractive
+NL,2,16,2,32,medium,"Damage, degradation or reduced resilience",energy supply deficits,,,ungroundable,0,direct
+NL,2,16,2,32,medium,Perception-driven volatility,the system susceptible to sharp swings even without sustained physical damage,,,ungroundable,0,abstractive
+NL,2,16,2,32,medium,Drone strike accuracy,kinetic effectiveness,drone strike accuracy,kinetic attack frequency,derivable,1,direct
+HQ,2,16,1,32,medium,port closures and severe congestion,delays and supply shortfalls,port congestion severity,daily supply shortfall,derivable,1,abstractive
+HQ,2,16,1,32,medium,delays and incidents,rerouting expense premium,average tanker delay,rerouting expense premium,derivable,1,abstractive
+HQ,2,16,1,32,medium,shipping credit availability,actual exports,shipping credit availability,oil export metrics,abstractive,1,direct
+HQ,2,16,1,32,medium,heightened security action,tanker transit,military action intensity,tanker transit rate,derivable,1,direct
+HQ,1,32,0,32,medium,lower insurance availability,shipping credit availability,insurance coverage availability,shipping credit availability,derivable,1,path-supported
+HQ,1,32,0,32,medium,elevated oil prices,alternative supply activation,global oil price,alternative supply activation,derivable,1,path-supported
+HQ,1,32,0,32,medium,"security shocks, diminished insurance, and constrained credit",tanker operational throughput,insurer liquidity level,tanker operating cost,unsupported,1,abstractive
+HQ,1,32,0,32,medium,higher freight,deploy or maintain vessels,freight rate index,vessels in transit,abstractive,1,direct
+HQ,2,16,0,32,medium,shipping incident frequency,tanker capacity availability,shipping incident frequency,tanker capacity availability,abstractive,1,path-supported
+HQ,2,16,0,32,medium,these mechanisms,tanker supply status and capacity availability,,,ungroundable,0,unsupported
+HQ,2,16,0,32,medium,average tanker delay,tanker capacity availability,average tanker delay,tanker capacity availability,abstractive,1,path-supported
+HQ,2,16,0,32,medium,maritime attack raising vessel loss rate,tanker capacity availability and vessel operational rate,maritime attack rate,tanker capacity availability,abstractive,1,abstractive
+NL,1,64,0,64,medium,negotiation progress rate,a mitigating force,,,ungroundable,0,abstractive
+NL,1,64,0,64,medium,signal clarity level,market risk perception,signal clarity level,market risk perception,abstractive,1,path-supported
+NL,1,64,0,64,medium,vessel rerouting rate,the extent to which carriers avoid the Strait,,,ungroundable,0,direct
+NL,1,64,0,64,medium,diplomatic engagement intensity,a mitigating force,,,ungroundable,0,abstractive
+HQ,3,16,1,48,medium,tanker transit rate,the network,,,ungroundable,0,unsupported
+HQ,3,16,1,48,medium,Spare shipping capacity ample,flows,,,ungroundable,0,abstractive
+HQ,3,16,1,48,medium,Crude export flow and refined product export,maritime/port dynamics to energy availability,crude export flow,sea lane stability,abstractive,1,abstractive
+HQ,3,16,1,48,medium,multiple feedback loops,"energy availability, pricing, and broader market stability",,,ungroundable,0,abstractive
+NL,2,32,2,64,medium,military engagement intensity,security incident rate,military engagement intensity,security incident rate,abstractive,1,direct
+NL,2,32,2,64,medium,shipping rerouting,shipping delays,shipping rerouting rate,shipping delay index,abstractive,1,path-supported
+NL,2,32,2,64,medium,escalation intensity,cross-border incident frequency,escalation intensity level,cross-border incident frequency,abstractive,1,path-supported
+NL,2,32,2,64,medium,escalation intensity,naval and aerial tensions,escalation intensity level,escalation tension index,abstractive,1,abstractive
+TNL,4,16,0,64,medium,South Korea,regional inflation,south korea,inflation data,derivable,1,direct
+TNL,4,16,0,64,medium,Japan,regional inflation,japan,inflation data,derivable,1,path-supported
+TNL,4,16,0,64,medium,investor sentiment,markets,investors,markets,abstractive,1,direct
+TNL,4,16,0,64,medium,bessent,Strait of Hormuz,bessent,strait of hormuz,derivable,1,direct
+NL,1,64,1,64,medium,high reserves,policymakers time to negotiate,strategic reserve level,geopolitical bargaining intensity,abstractive,1,path-supported
+NL,1,64,1,64,medium,negotiation progress,commercial normalization degree,negotiation progress rate,commercial normalization degree,abstractive,1,path-supported
+NL,1,64,1,64,medium,weak cohesion or ambiguous signals (low signal clarity level),market risk perception,signal clarity level,market risk perception,abstractive,1,path-supported
+NL,1,64,1,64,medium,high buffers,immediate price sensitivity to transit shocks,,,ungroundable,0,abstractive
+NL,4,16,2,64,medium,system,highly coupled,,,ungroundable,0,unsupported
+NL,4,16,2,64,medium,geopolitical trade conflict,market volatility,geopolitical trade conflict,market price volatility,abstractive,1,direct
+NL,4,16,2,64,medium,small shocks in maritime transit,"insurance, logistics, defense production and investor sentiment",maritime transit capacity,investor sentiment risk,abstractive,1,abstractive
+NL,4,16,2,64,medium,energy-driven inflation expectations,central banks to adjust policy interest rates,future inflation expectations,policy interest rates,abstractive,1,path-supported
+TNL,2,16,0,32,medium,Fed decisions,yields,federal reserve decision,treasury yields,unsupported,1,path-supported
+TNL,2,16,0,32,medium,"Financial-market reactions to geopolitical shocks (markets, investors, Wall Street)",Federal Reserve decisions,,,ungroundable,0,abstractive
+TNL,2,16,0,32,medium,Two tankers,Oman,two tankers,oman,derivable,1,path-supported
+TNL,2,16,0,32,medium,United States dollar,U.S. markets,united states dollar,united states stocks,derivable,1,direct
+NL,2,16,0,32,medium,A rise in military engagement intensity or kinetic attack frequency,energy supply deficit,military engagement intensity,energy supply deficit,abstractive,1,path-supported
+NL,2,16,0,32,medium,"Improving logistics integrity, infrastructure capacity status and ISR communication resilience",probability and impact of energy supply deficits,isr communication resilience,energy supply deficit,derivable,1,abstractive
+NL,2,16,0,32,medium,Crude oil pricing,energy supply deficit,crude oil pricing,energy supply deficit,abstractive,1,path-supported
+NL,2,16,0,32,medium,"Market perceptions, insurance pricing and investor appetite",physical effects into broader economic and political consequences,,,ungroundable,0,abstractive
+NL,3,16,1,48,medium,kinetic military escalation,energy shortages,military engagement intensity,energy supply deficit,abstractive,1,direct
+NL,3,16,1,48,medium,chip supply status,compute capacity availability,chip supply status,compute capacity availability,abstractive,1,path-supported
+NL,3,16,1,48,medium,investment in ai infrastructure capital and compute capacity,defensive or offensive capabilities,ai infrastructure capital,defense production levels,derivable,1,unsupported
+NL,3,16,1,48,medium,market risk perception,ai infrastructure investment,market risk perception,ai infrastructure capital,derivable,1,path-supported
+TNL,4,8,0,32,medium,energy security shocks in the Strait of Hormuz and oil-price movements,markets and inflation expectations,strait of hormuz,inflation,derivable,1,unsupported
+TNL,4,8,0,32,medium,situation graph,"four interlocking domains — maritime energy security centered on the Strait of Hormuz, the Russia–Ukraine war and associated drone dynamics, U.S.–China strategic rivalry with regional Asian economic linkages, and currency/monetary policy responses in global markets",,,ungroundable,0,abstractive
+TNL,4,8,0,32,medium,these energy dynamics,the Russia–Ukraine war domain,,,ungroundable,0,path-supported
+TNL,4,8,0,32,medium,Russian influence on the EU and Kyiv plus Ukrainian drone operations,security and supply-side risk that can reverberate to energy markets and investor risk appetite,,,ungroundable,0,unsupported
+HQ,4,8,2,32,medium,higher oil prices and increased shipping risk,higher aggregate risk premium,global oil pricing,aggregate risk premium,derivable,1,abstractive
+HQ,4,8,2,32,medium,changes in oil pricing and shipping risk,market liquidity,global oil pricing,market liquidity assessment,derivable,1,unsupported
+HQ,4,8,2,32,medium,higher shipping risk,commercial shipping volume,shipping risk index,commercial shipping volume,derivable,1,path-supported
+HQ,4,8,2,32,medium,capital flow variability,market liquidity assessment,capital flow variability,market liquidity assessment,abstractive,1,path-supported
+HQ,3,16,2,48,medium,Equity market volatility,foreign exchange volatility drive capital flow variability,equity market fluctuations,foreign exchange volatility,abstractive,1,abstractive
+HQ,3,16,2,48,medium,Shocks in any one domain,"the others and to persist absent restoration of maritime security, port operations, shipping credit and market confidence",,,ungroundable,0,abstractive
+HQ,3,16,2,48,medium,Declines in capacity,transit rates,spare shipping capacity,tanker transit rate,abstractive,1,direct
+HQ,3,16,2,48,medium,operational variables,market-level energy variables,port operational condition,energy cost metrics,derivable,1,abstractive
+TNL,4,16,2,64,medium,Oil-price shocks,the Fed,oil prices,federal reserve,abstractive,1,path-supported
+TNL,4,16,2,64,medium,yen intervention,the yen,yen intervention,japanese yen,abstractive,1,direct
+TNL,4,16,2,64,medium,Energy shocks,inflation via oil-price channels,,,ungroundable,0,abstractive
+TNL,4,16,2,64,medium,markets,the Bank of Japan,markets,bank of japan,derivable,1,path-supported
+NL,3,16,2,48,medium,trade/regulatory dynamics,technological and industrial capacity,regulatory scrutiny level,infrastructure capacity status,unsupported,1,abstractive
+NL,3,16,2,48,medium,harm to chip supply and defense production,logistics integrity,chip supply status,logistics integrity status,derivable,1,abstractive
+NL,3,16,2,48,medium,kinetic attack frequency,escalation perceptions,kinetic attack frequency,escalation risk perception,abstractive,1,path-supported
+NL,3,16,2,48,medium,cross-border capital movement,infrastructure and supply-chain investment decisions,cross-border capital movement,ai infrastructure capital,abstractive,1,abstractive
+NL,2,32,1,64,medium,kinetic attack frequency,refinery throughput utilization,kinetic attack frequency,refinery throughput utilization,abstractive,1,path-supported
+NL,2,32,1,64,medium,Lower shipping volume statistics,market liquidity problems,shipping volume statistics,market liquidity level,abstractive,1,path-supported
+NL,2,32,1,64,medium,sanctions enforcement capability,crude production rate,sanctions enforcement capability,crude production rate,abstractive,1,path-supported
+NL,2,32,1,64,medium,Military engagement intensity,kinetic attack frequency,military engagement intensity,kinetic attack frequency,abstractive,1,path-supported
+HQ,2,32,1,64,medium,"shipping, insurance, military activity, and sanctions",global pricing and market confidence,shipping risk index,market energy confidence,abstractive,1,abstractive
+HQ,2,32,1,64,medium,Reduced coverage and higher exclusion rates,average delays,insurance exclusion rate,average tanker delay,derivable,1,path-supported
+HQ,2,32,1,64,medium,Force or enforcement,navigation hazard,sanctions enforcement intensity,navigation hazard level,abstractive,1,path-supported
+HQ,2,32,1,64,medium,Core variables,port and logistics capacity,,,ungroundable,0,abstractive
+HQ,2,32,0,64,medium,vessel operational rate,transit capability,vessel operational rate,vessels in transit,abstractive,1,unsupported
+HQ,2,32,0,64,medium,sanctions scope depth,insurers' willingness to underwrite shipments,sanctions scope depth,insurer risk tolerance,derivable,1,path-supported
+HQ,2,32,0,64,medium,incident severity,insurer liquidity level,incident severity index,insurer liquidity level,abstractive,1,path-supported
+HQ,2,32,0,64,medium,port congestion severity,shipping incident frequency,port congestion severity,shipping incident frequency,abstractive,1,path-supported
+TNL,2,16,2,32,medium,Those energy-side developments,political actors,,,ungroundable,0,abstractive
+TNL,2,16,2,32,medium,Those energy-side developments,financial markets,,,ungroundable,0,abstractive
+TNL,2,16,2,32,medium,Geopolitical shocks in the Gulf and Red Sea region,chokepoint dynamics at the Strait of Hormuz,gulf states,strait of hormuz,abstractive,1,path-supported
+TNL,2,16,2,32,medium,Kevin Warsh,inflation,kevin warsh,inflation,abstractive,1,direct
+TNL,1,64,0,64,medium,United states stocks,Iran’s calculus indirectly,united states stocks,iranian demands,derivable,1,abstractive
+TNL,1,64,0,64,medium,Multiplex feedback loops,gulf state measures and external actors alter Iran’s incentives,,,ungroundable,0,abstractive
+TNL,1,64,0,64,medium,feedback loops,broader regional stability,,,ungroundable,0,abstractive
+TNL,1,64,0,64,medium,diplomatic processes,hormuz deal,,,ungroundable,0,abstractive
+NL,4,8,2,32,medium,Supply-chain robustness,capital flows,supply-chain robustness measure,capital flow dynamics,abstractive,1,direct
+NL,4,8,2,32,medium,Perceptions and information operations,escalation,information operations strength,escalation intensity level,derivable,1,path-supported
+NL,4,8,2,32,medium,Investor measures,current exchange level,investor risk evaluation,current exchange level,abstractive,1,direct
+NL,4,8,2,32,medium,Kinetic activity in the Strait or proxy theaters,immediate physical constraints on energy flows,,,ungroundable,0,path-supported
+HQ,1,64,1,64,medium,Reduced insurance coverage availability,tanker capacity availability,insurance coverage availability,tanker capacity availability,abstractive,1,path-supported
+HQ,1,64,1,64,medium,Reduced insurance coverage,shipping credit and contract anxieties,insurance coverage availability,shipping credit availability,derivable,1,abstractive
+HQ,1,64,1,64,medium,constrained flows,daily supply shortfall,export pipeline flow,daily supply shortfall,abstractive,1,abstractive
+HQ,1,64,1,64,medium,Strategic reserve level,a macro buffer,,,ungroundable,0,abstractive
+NL,4,16,0,64,medium,This knowledge graph,four interlocking themes,,,ungroundable,0,abstractive
+NL,4,16,0,64,medium,"Market instability index, market price volatility and investor sentiment risk",channels for cross-domain contagion,,,ungroundable,0,abstractive
+NL,4,16,0,64,medium,Local shocks (examples),"cascade across energy, security, market and technology domains",,,ungroundable,0,abstractive
+NL,4,16,0,64,medium,Technology constraints,investor sentiment fluctuations and asset price variability,,,ungroundable,0,abstractive
+TNL,4,64,1,256,large,political leaders,central-bank politics,negotiators,central banks,unsupported,1,unsupported
+TNL,4,64,1,256,large,saudi arabia,multilateral options,,,ungroundable,0,abstractive
+TNL,4,64,1,256,large,volodymyr zelenskyy,prominent political influencer,,,ungroundable,0,unsupported
+TNL,4,64,1,256,large,political leaders,security,,,ungroundable,0,unsupported
+HQ,3,64,2,192,large,Diplomatic/alliance dynamics,sanctions enforcement and the security posture at sea,diplomatic engagement level,sanctions enforcement intensity,derivable,1,abstractive
+HQ,3,64,2,192,large,these actors,"shipping, insurance, finance and energy flows",,,ungroundable,0,abstractive
+HQ,3,64,2,192,large,"Rising vessel loss rate, shipping risk index and reroute cost per",freight cost metrics,shipping risk index,freight cost metrics,abstractive,1,path-supported
+HQ,3,64,2,192,large,Where insurance and credit remain available,can continue at higher cost,,,ungroundable,0,abstractive
+TNL,4,64,0,256,large,Middle East developments,U.S. inflation and to investor behaviour,middle east,united states inflation,derivable,1,path-supported
+TNL,4,64,0,256,large,Treasury yields and bond-market movements,both markets and Fed influencers (Warsh and others),treasury yields,bond markets,derivable,1,path-supported
+TNL,4,64,0,256,large,The strait,oil demand forecasts,closure of strait,oil demand forecast,derivable,1,path-supported
+TNL,4,64,0,256,large,Regional energy disruptions,global monetary and market dynamics,,,ungroundable,0,abstractive
+NL,4,32,0,128,large,lessened safe-haven pressures,funding stress,safe-haven demand flow,funding stress indicators,abstractive,1,path-supported
+NL,4,32,0,128,large,technology and trade front in US-China rivalry,resource and defense vulnerabilities,geopolitical trade conflict,air defense capability,derivable,1,abstractive
+NL,4,32,0,128,large,reduced crude production,logistics integrity degradation,crude production rate,logistics integrity status,abstractive,1,path-supported
+NL,4,32,0,128,large,logistics integrity degradation,oil supply flow,logistics integrity status,oil supply flow,abstractive,1,path-supported
+NL,3,64,0,192,large,Russia-Ukraine–type war node cluster,external arms inflow,,,ungroundable,0,unsupported
+NL,3,64,0,192,large,Russia-Ukraine–type war node cluster,proxy escalation intensity,,,ungroundable,0,unsupported
+NL,3,64,0,192,large,impaired defense systems,cyber-attack activity rate,defense production levels,cyber-attack activity rate,derivable,1,unsupported
+NL,3,64,0,192,large,sanctions and trade-controls dynamics,commercial normalization degree,sanctions enforcement intensity,commercial normalization degree,abstractive,1,unsupported
+TNL,2,64,1,128,large,Iran,U.S. actors,,,ungroundable,0,abstractive
+TNL,2,64,1,128,large,Russia,a host of attacks that feed into Iran’s security calculus,russia,us-iran tension,unsupported,1,abstractive
+TNL,2,64,1,128,large,Gulf-backed plans,stabilizing the Strait and protecting shipping,gulf-backed plan,agreement on strait,derivable,1,abstractive
+TNL,2,64,1,128,large,LNG and Qatari shipping,a gas dimension tied to the Strait and Red Sea transits,gulf shipping,red sea,derivable,1,unsupported
+NL,4,32,1,128,large,financial shifts,capital flow intensity,capital flow dynamics,capital flow intensity,abstractive,1,path-supported
+NL,4,32,1,128,large,"capital flow intensity, cross-border capital movement and liquidity conditions","ability of states and firms to finance defense production, mediation or reshoring efforts",capital flow intensity,defense production levels,derivable,1,abstractive
+NL,4,32,1,128,large,increased trade controls and regulatory scrutiny,ai compute capacity,trade controls intensity,ai compute capacity,abstractive,1,abstractive
+NL,4,32,1,128,large,reduced capacity,escalation intensity level,compute capacity availability,escalation intensity level,derivable,1,unsupported
+TNL,2,64,0,128,large,Pakistan,the deal dynamics,pakistan,negotiators,derivable,1,unsupported
+TNL,2,64,0,128,large,Tensions in the Strait of Hormuz,altered oil demand forecasts,strait of hormuz,oil demand forecast,unsupported,1,path-supported
+TNL,2,64,0,128,large,Ukrainian use of drones and related incidents,maritime asymmetric threats in the Gulf region,ukrainian drones,saudi-led multinational maritime,unsupported,1,unsupported
+TNL,2,64,0,128,large,European Union and United States Senate processes on Russia sanctions,Russia,russia sanctions bill,russia,derivable,1,abstractive
+HQ,3,64,0,192,large,lower shipping credit availability,trade into shadow fleet and illicit fuel channels,shipping credit availability,shadow fleet capacity,derivable,1,unsupported
+HQ,3,64,0,192,large,"Equity and bond market fluctuations, banking liquidity and central bank actions",shipping credit availability,equity market fluctuations,shipping credit availability,derivable,1,abstractive
+HQ,3,64,0,192,large,reduced operational rates,rerouting expense premiums,vessel operational rate,rerouting expense premium,abstractive,1,path-supported
+HQ,3,64,0,192,large,Energy infrastructure degradation,reduced export throughput,energy infrastructure capacity,refinery export throughput,derivable,1,path-supported
+NL,4,64,0,256,large,Changes in expected policy rates,investor risk appetite,expected policy rates,investor risk appetite,abstractive,1,direct
+NL,4,64,0,256,large,Security and escalation variables,military engagement intensity,escalation risk perception,military engagement intensity,abstractive,1,abstractive
+NL,4,64,0,256,large,Market price volatility,aggregate risk premium,market price volatility,aggregate risk premium,abstractive,1,path-supported
+NL,4,64,0,256,large,The system,energy-market variables,,,ungroundable,0,abstractive
+TNL,4,64,2,256,large,"China’s economy and policy actions (xi jinping, beijing, china factory activity, exports surge)",global trade flows and investor behavior,china factory activity,asian equity outflows,derivable,1,abstractive
+TNL,4,64,2,256,large,This knowledge graph,"currency and monetary policy dynamics driven by inflation, central banks and market reactions",,,ungroundable,0,abstractive
+TNL,4,64,2,256,large,Local maritime attacks,global market moves,missile attack,markets p.m. for,derivable,1,path-supported
+TNL,4,64,2,256,large,Key actors,"regional Gulf states (Saudi Arabia, Oman, United Arab Emirates, Qatar via QatarEnergy)",,,ungroundable,0,abstractive
+HQ,3,64,1,192,large,Institutional investment risks and investor sentiment,financial amplification of physical disruptions,institutional investment risks,logistics disruption length,unsupported,1,abstractive
+HQ,3,64,1,192,large,Compromised chokepoint transit capacity or sea lane stability,average reroute distance,chokepoint transit capacity,average reroute distance,abstractive,1,path-supported
+HQ,3,64,1,192,large,Reduced formal shipping credit and insurance options,the effect of maritime insecurity by accelerating reliance on shadow fleets and illicit financing,spare shipping capacity,shadow fleet capacity,abstractive,1,abstractive
+HQ,3,64,1,192,large,Freight cost metrics and supply chain disturbances,component supply for drone production or interceptor supply,freight cost metrics,drone production volume,derivable,1,path-supported
+TNL,3,64,0,192,large,bessent,strait of hormuz,bessent,strait of hormuz,abstractive,1,direct
+TNL,3,64,0,192,large,goldman sachs,financial-market actor,goldman sachs,financial times,unsupported,1,unsupported
+TNL,3,64,0,192,large,China's exposure to Strait closure risks and oil-trade disruptions,great-power rivalry to Gulf stability,closure of strait,gulf-backed plan,unsupported,1,abstractive
+TNL,3,64,0,192,large,the wall street,media/forecasting node,,,ungroundable,0,abstractive
+TNL,4,32,0,128,large,graph’s edges,"causal influence paths showing how political-military moves, regional deals, and market expectations feed back on each other",,,ungroundable,0,abstractive
+TNL,4,32,0,128,large,"US influence on Taiwan and China, and China’s influence on the region",cross-currents affecting markets and policy,,,ungroundable,0,abstractive
+TNL,4,32,0,128,large,US influence,global oil markets,,,ungroundable,0,path-supported
+TNL,4,32,0,128,large,"Houthis’ attacks on Saudi oil tankers and Red Sea incidents (two tankers, oil spill, Saudi oil tankers)",oil prices and maritime security,saudi oil tankers,oil prices,derivable,1,abstractive
+NL,4,64,1,256,large,improved negotiation progress rate,escalation intensity,negotiation progress rate,escalation intensity level,abstractive,1,path-supported
+NL,4,64,1,256,large,upstream investment rate,future crude production rate,upstream investment rate,crude production rate,abstractive,1,path-supported
+NL,4,64,1,256,large,contagion potential,bond market fluctuations,contagion effect potential,bond market fluctuations,abstractive,1,path-supported
+NL,4,64,1,256,large,the system,high interdependence and multiple feedbacks linking maritime security and chokepoint control to energy supply reliability,,,ungroundable,0,abstractive
+NL,4,64,2,256,large,Oil-driven inflation expectation changes and energy market instability,expected policy rates and policy interest rates,energy market instability,expected policy rates,abstractive,1,abstractive
+NL,4,64,2,256,large,Cyber activity,infrastructure capacity status,cyber-attack activity rate,infrastructure capacity status,abstractive,1,path-supported
+NL,4,64,2,256,large,Greater alternative route and storage capacity,physical oil supply,alternative route capacity,physical oil supply,abstractive,1,abstractive
+NL,4,64,2,256,large,Sanctions,coercer economic resilience,sanctions enforcement capability,coercer economic resilience,abstractive,1,path-supported
+NL,2,64,2,128,large,The graph,a tightly coupled system,,,ungroundable,0,unsupported
+NL,2,64,2,128,large,Vessel rerouting rate,shipping delay index,vessel rerouting rate,shipping delay index,abstractive,1,path-supported
+NL,2,64,2,128,large,Market instability,upstream investment rate,market instability index,upstream investment rate,abstractive,1,path-supported
+NL,2,64,2,128,large,oil price level,market and financial variables,oil price level,market instability index,abstractive,1,abstractive
+HQ,2,64,1,128,large,sanctions enforcement intensity,LNG export flows,sanctions enforcement intensity,lng export flow,abstractive,1,path-supported
+HQ,2,64,1,128,large,shadow fleet capacity,formal supply shortfalls,shadow fleet capacity,daily supply shortfall,derivable,1,path-supported
+HQ,2,64,1,128,large,destabilizing shocks,shipping risk,supply chain disturbances,shipping risk index,derivable,1,unsupported
+HQ,2,64,1,128,large,reduced insurance coverage availability,maritime insurance costs,insurance coverage availability,maritime insurance costs,abstractive,1,direct
+TNL,2,64,2,128,large,US domestic politics (United States Senate) and external sanctions regimes,the graph primarily on the Russia–Ukraine side,united states senate,ukraine,derivable,1,direct
+TNL,2,64,2,128,large,Oman,temporary Hormuz plan proposals,oman,temporary hormuz plan,derivable,1,path-supported
+TNL,2,64,2,128,large,Iran’s control over or influence in the Hormuz maritime chokepoint,leverage over oil trade and oil prices,iran's hormuz strait,oil trade,derivable,1,abstractive
+TNL,2,64,2,128,large,oil and oil prices,tensions around the strait,oil prices,agreement on strait,derivable,1,direct
+NL,3,64,1,192,large,increased military engagement,shipping delay index,military engagement level,shipping delay index,abstractive,1,direct
+NL,3,64,1,192,large,higher alternative route capacity,crude oil pricing spikes,alternative route capacity,crude oil pricing,abstractive,1,path-supported
+NL,3,64,1,192,large,increased military engagement,maritime transit capacity,military engagement level,maritime transit capacity,abstractive,1,direct
+NL,3,64,1,192,large,maritime transit capacity,tanker traffic volume,maritime transit capacity,tanker traffic volume,abstractive,1,direct
+HQ,4,64,2,256,large,central bank actions and currency stability,shipping credit availability,central bank actions,shipping credit availability,abstractive,1,path-supported
+HQ,4,64,2,256,large,stronger enforcement,export contract cancellation,sanction enforcement strength,export contract cancellation,derivable,1,direct
+HQ,4,64,2,256,large,shadow fleet capacity,legal seizure risks,shadow fleet capacity,legal seizure risks,derivable,1,path-supported
+HQ,4,64,2,256,large,deepening sanctions or intensified military action,cascades of disruption,sanctions scope depth,logistics disruption length,derivable,1,abstractive
+HQ,2,64,0,128,large,Higher shipping risk,insurer risk tolerance,shipping risk index,insurer risk tolerance,abstractive,1,path-supported
+HQ,2,64,0,128,large,Route alteration and rerouting,average reroute distance,route alteration rate,average reroute distance,abstractive,1,path-supported
+HQ,2,64,0,128,large,"High attack rates, mine threats, drone strikes, or cyber/hybrid attacks",costly rerouting,hybrid attack frequency,reroute cost per,derivable,1,abstractive
+HQ,2,64,0,128,large,Reduced humanitarian aid throughput,social stability,,,ungroundable,0,unsupported
+HQ,4,32,2,128,large,Constrained tanker capacity availability,refined product export,tanker capacity availability,refined product export,abstractive,1,path-supported
+HQ,4,32,2,128,large,Reduced investor risk appetite,private capital flows,investor risk appetite,private capital flows,abstractive,1,path-supported
+HQ,4,32,2,128,large,"Policy levers in security, trade/sanctions, insurance/finance, and macro policy",domains,,,ungroundable,0,unsupported
+HQ,4,32,2,128,large,Alternative supply activation,spare shipping capacity,alternative supply activation,spare shipping capacity,derivable,1,path-supported
+HQ,4,64,1,256,large,"shipping risk index, incident severity and vessel loss",shipping insurance premium and maritime insurance costs,shipping risk index,maritime insurance costs,abstractive,1,abstractive
+HQ,4,64,1,256,large,Parallel frictions and encouraged shadow operations,monitoring and increase legal risks,shadow finance operations,intellectual property risks,unsupported,1,unsupported
+HQ,4,64,1,256,large,"declines in crude, refined product and LNG export flows",regional spot price and regional gas pricing,crude export flow,regional gas pricing,derivable,1,path-supported
+HQ,4,64,1,256,large,Strong enforcement,legal seizure risks and insurer caution,sanction enforcement strength,legal seizure risks,derivable,1,abstractive
+NL,3,64,2,192,large,"Policy levers—diplomatic engagement, sanctions design and enforcement capability, alliance cohesion, mediation and maritime security cooperation","risks by stabilizing transit, restoring flows and lowering market uncertainty",diplomatic engagement level,mediator stabilization efforts,derivable,1,abstractive
+NL,3,64,2,192,large,"Negotiation progress rate, deal probability expectation and commercial normalization degree","diplomatic breakthroughs reduce military engagement intensity, lower insurance costs and restore tanker traffic",negotiation progress rate,diplomatic engagement intensity,abstractive,1,abstractive
+NL,3,64,2,192,large,technology export controls and cross-border capital movement dynamics,production bottlenecks for critical defense and civilian components,cross-border capital movement,defense production levels,abstractive,1,path-supported
+NL,3,64,2,192,large,the Russia–Ukraine conflict,interlocking strategic theme,,,ungroundable,0,unsupported
+HQ,4,64,0,256,large,alternative supply activation and physical swap volume,shortfalls,physical swap volume,energy shortfall probability,derivable,1,direct
+HQ,4,64,0,256,large,countervailing measures,market energy confidence,export control measures,market energy confidence,unsupported,1,unsupported
+HQ,4,64,0,256,large,global oil demand and demand destruction rate,pressure on exports and price,global oil demand,oil export metrics,abstractive,1,abstractive
+HQ,4,64,0,256,large,high insurance exclusions,export contract cancellation,insurance exclusion rate,export contract cancellation,derivable,1,path-supported
+HQ,2,64,2,128,large,Alternative export infrastructure and strategic reserves,the main mitigating factors,,,ungroundable,0,path-supported
+HQ,2,64,2,128,large,"Weak protection, high hybrid-attack frequency, unmanned sortie activity or poor tracking",shipping insurance premiums,hybrid attack frequency,shipping insurance premium,derivable,1,path-supported
+HQ,2,64,2,128,large,Overly broad sanctions,market fragmentation and push trade into shadow channels,sanctions scope depth,alternative trade capacities,derivable,1,abstractive
+HQ,2,64,2,128,large,Strict enforcement,legal seizure risks,sanctions enforcement intensity,legal seizure risks,abstractive,1,unsupported
+NL,2,64,0,128,large,security incidents and military escalation,transit capacity and supply flow,escalation risk perception,maritime transit capacity,abstractive,1,path-supported
+NL,2,64,0,128,large,diplomatic engagement intensity,ceasefire durability and strength,diplomatic engagement intensity,ceasefire durability level,abstractive,1,direct
+NL,2,64,0,128,large,the system,strong positive feedbacks that can amplify shocks,,,ungroundable,0,unsupported
+NL,2,64,0,128,large,"improving signal clarity, boosting mediation, expanding alternative route capacity, deploying maritime security and ISR",policy actions that strengthen stabilizers,maritime transit capacity,mediator stabilization efforts,abstractive,1,abstractive
+TNL,3,64,1,192,large,Global energy balances,Middle East diplomacy and US–China competition over access and influence,,,ungroundable,0,abstractive
+TNL,3,64,1,192,large,Multiple diplomatic threads,a deal between Iran (and related agreement on strait),,,ungroundable,0,abstractive
+TNL,3,64,1,192,large,Oil,both a target and a transmission mechanism,,,ungroundable,0,abstractive
+TNL,3,64,1,192,large,Oil prices,"diplomatic incentives and sanctions calculus across the US, EU, Russia, China, and regional actors",oil prices,russia sanctions,unsupported,1,abstractive
+TNL,4,32,1,128,large,Japan and South Korea,US policy and regional market dynamics,,,ungroundable,0,abstractive
+TNL,4,32,1,128,large,gulf states,"""hormuz calls""",gulf states,hormuz calls,abstractive,1,path-supported
+TNL,4,32,1,128,large,"Investors, gold, and US stocks",the Fed’s assessment of inflation and market stability,investors,inflation fears,derivable,1,abstractive
+TNL,4,32,1,128,large,Japan,US policy,,,ungroundable,0,direct
+TNL,4,32,2,128,large,the graph,"US-China and regional tensions shape capital flows, currency intervention risk, and Asian equity behavior",,,ungroundable,0,abstractive
+TNL,4,32,2,128,large,Bessent,the broader Strait of Hormuz narrative,bessent,strait of hormuz,abstractive,1,direct
+TNL,4,32,2,128,large,Russia’s military actions,Kyiv,russia sanctions,kyiv,derivable,1,direct
+TNL,4,32,2,128,large,inflation data,inflation fears,inflation data,inflation fears,derivable,1,path-supported
+HQ,4,32,1,128,large,sanctions enforcement intensity,insurance,sanctions enforcement intensity,insurance coverage availability,derivable,1,abstractive
+HQ,4,32,1,128,large,route disruptions,crude export flow,route alteration rate,crude export flow,abstractive,1,path-supported
+HQ,4,32,1,128,large,daily supply shortfall,oil price volatility,daily supply shortfall,oil price volatility,derivable,1,path-supported
+HQ,4,32,1,128,large,rerouting costs,inflationary pressures,rerouting expense premium,inflation expectations analysis,derivable,1,abstractive
+HQ,4,32,0,128,large,physical nodes,security and operational risks,,,ungroundable,0,unsupported
+HQ,4,32,0,128,large,reductions in tanker and shipping capacity and deterrence of insurance and financing,freight and shipping costs and rerouting premiums,spare shipping capacity,rerouting expense premium,abstractive,1,abstractive
+HQ,4,32,0,128,large,sanction variables,broader market and currency dynamics,sanctions scope depth,cross-currency exchange rate,derivable,1,abstractive
+HQ,4,32,0,128,large,physical flows,refined product export,official fx flows,refined product export,derivable,1,unsupported
+NL,2,64,1,128,large,Shipping risk premium and shipping insurance premium,immediate channels by which security developments affect commercial flows,shipping risk premium,maritime chokepoint security,abstractive,1,path-supported
+NL,2,64,1,128,large,Strong deterrence credibility and alliance cohesion,tensions if perceived as coercive,deterrence credibility level,escalation risk perception,abstractive,1,direct
+NL,2,64,1,128,large,Military engagement intensity,maritime incident rate,military engagement intensity,maritime incident rate,abstractive,1,path-supported
+NL,2,64,1,128,large,These mechanisms,"security shock into immediate oil supply shortfalls, refinery throughput impacts, and downstream refined product margin pressure",,,ungroundable,0,abstractive
+NL,4,32,2,128,large,tighter sanctions and interdiction,shipping rerouting,sanctions enforcement intensity,shipping rerouting rate,abstractive,1,direct
+NL,4,32,2,128,large,higher reserves and inventories,market volatility,global oil inventory,market volatility extent,derivable,1,path-supported
+NL,4,32,2,128,large,capital flow dynamics,market liquidity level,capital flow dynamics,market liquidity level,abstractive,1,direct
+NL,4,32,2,128,large,reduced ai model strength,investor sentiment fluctuations,ai model strength,investor sentiment fluctuations,abstractive,1,path-supported

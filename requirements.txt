@@ -1,0 +1,15 @@
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.8
+networkx>=3.2
+scipy>=1.11
+scikit-learn>=1.4
+openai>=1.40
+python-dotenv>=1.0
+
+# only for rebuilding graphs from headlines or running the cross-model control
+anthropic
+bertopic
+json_repair
+plotly
+tqdm
