@@ -22,7 +22,7 @@ The figure scripts ask for Arial and fall back to matplotlib's default font with
 
 ## Graph Linkage Explorer
 
-`dashboard/graph_linkage_explorer.html` is an interactive view of the TNL graphs. Download it and open it in a browser. It puts any two of G0, G1 and G2 side by side, shows which labels match and which edges are recovered, and lets you change the graph size, brief length, matching threshold and extractor. It works offline.
+**[Open the Graph Linkage Explorer](https://dr-macro.github.io/structure-to-abstraction/dashboard/graph_linkage_explorer.html)**, an interactive view of the TNL graphs. You can also download `dashboard/graph_linkage_explorer.html` and open it in a browser. It puts any two of G0, G1 and G2 side by side, shows which labels match and which edges are recovered, and lets you change the graph size, brief length, matching threshold and extractor. It works offline.
 
 It is built by `build_data.py`, `build_data_lengths.py` and `pack_single_file.py` in the same folder. Graphs are drawn with [cytoscape.js](https://js.cytoscape.org) 3.28.1 (MIT licence), included in `dashboard/vendor/`.
 
